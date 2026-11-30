@@ -12,7 +12,7 @@
     "url": "git+https://github.com/iekosmadakis/professional-card.git"
   },
   "engines": {
-    "node": ">=22.23.4"
+    "node": "26.x"
   },
   "scripts": {
     "dev": "astro dev",

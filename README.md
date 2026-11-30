@@ -16,7 +16,8 @@ A modern, responsive professional card/portfolio website built with Astro. This 
 
 ## Installation
 
-Requires **Node.js 22.23.4+** (or Node 24 LTS); the Astro CLI refuses to start on older versions.
+Requires **Node.js 26 LTS**. The `engines` field in `package.json` pins Vercel's production builds to the
+same major version.
 
 ```bash
 # Clone the repository
