@@ -1,0 +1,27 @@
+---
+import Icon from './Icon.astro';
+
+const { project } = Astro.props;
+---
+
+<div class="project-card">
+    <h2>{project.title}</h2>
+    <p>{project.description}</p>
+    <div class="project-links">
+        <a href={project.url} class="project-link" target="_blank" rel="noopener noreferrer">
+            <Icon name="globe" />
+            View Project<span class="visually-hidden">: {project.title}</span>
+        </a>
+        {project.github ? (
+            <a href={project.github} class="project-link" target="_blank" rel="noopener noreferrer">
+                <Icon name="github" />
+                GitHub<span class="visually-hidden"> source code for {project.title}</span>
+            </a>
+        ) : (
+            <span class="project-link disabled">
+                <Icon name="github" />
+                Private<span class="visually-hidden"> repository</span>
+            </span>
+        )}
+    </div>
+</div>

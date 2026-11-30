@@ -114,11 +114,15 @@
     background-color: #192733;
     border-radius: 10px;
     padding: 5px 10px;
+    /* visibility keeps the hidden tooltip from catching hovers and clicks above the icons */
+    visibility: hidden;
     opacity: 0;
-    transition: opacity 0.3s;
+    transition: opacity 0.3s, visibility 0.3s;
 }
 
-.hover-text:hover .tooltip-text {
+.hover-text:hover .tooltip-text,
+.hover-text:focus-visible .tooltip-text {
+    visibility: visible;
     opacity: 1;
 }
 

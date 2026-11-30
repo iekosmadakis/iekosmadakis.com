@@ -16,6 +16,8 @@ A modern, responsive professional card/portfolio website built with Astro. This 
 
 ## Installation
 
+Requires **Node.js 22.23.4+** (or Node 24 LTS); the Astro CLI refuses to start on older versions.
+
 ```bash
 # Clone the repository
 git clone https://github.com/iekosmadakis/professional-card.git
@@ -40,24 +42,32 @@ npm run build
 - **CSS3** - Custom styling with modern features
 - **Bootstrap Icons** - Inlined as SVG paths in `Icon.astro` (no runtime dependency)
 - **Lato** - Self-hosted latin subset (SIL Open Font License 1.1), preloaded and served from the same origin
+- **astro:assets** - Generates the responsive profile image (`srcset`, 160-600px WebP) and the JPEG used for social previews at build time
 
-The site makes **no third-party requests at load time** - all CSS is inlined into the HTML and the only
-subresources are the self-hosted font and the profile image.
+The built site makes **no third-party requests** - all CSS is inlined into the HTML and the only
+subresources are the self-hosted font and the responsive profile image. In production, Cloudflare's proxy
+injects its Web Analytics beacon (and, on the homepage, its JavaScript bot-detection script); those come
+from the Cloudflare dashboard settings, not from this repository.
+
+Security headers (clickjacking protection, `nosniff`, referrer and permissions policies, COOP) are set in
+`vercel.json`. The Content-Security-Policy deliberately has no `script-src`, so it cannot block the scripts
+Cloudflare injects.
 
 ## Project Structure
 
 ```
 professional-card/
 ├── public/
-│   ├── images/
-│   │   └── profile.webp
 │   ├── favicon.ico
 │   ├── robots.txt
 │   └── sitemap.xml
 ├── src/
+│   ├── assets/
+│   │   └── profile.webp
 │   ├── components/
 │   │   ├── Card.astro
 │   │   ├── Icon.astro
+│   │   ├── ProjectCard.astro
 │   │   ├── Projects.astro
 │   │   └── SelfHostedProjects.astro
 │   ├── data/
@@ -70,10 +80,9 @@ professional-card/
 │   │   └── BaseLayout.astro
 │   ├── pages/
 │   │   ├── projects/
-│   │   │   └── [page].astro
+│   │   │   └── [...page].astro
 │   │   ├── 404.astro
 │   │   ├── index.astro
-│   │   ├── projects.astro
 │   │   └── self-hosted.astro
 │   └── styles/
 │       ├── global.css
@@ -81,13 +90,14 @@ professional-card/
 │       └── projects.css
 ├── astro.config.mjs
 ├── package.json
-└── tsconfig.json
+├── tsconfig.json
+└── vercel.json
 ```
 
 ## Pages
 
 - **Home (/)** - Main professional card with personal information and social links
-- **Projects (/projects)** - Showcase of featured projects with live demos and GitHub links, paginated 4 per page (`/projects/2`, ...)
+- **Projects (/projects/)** - Showcase of featured projects with live demos and GitHub links, paginated 4 per page with Astro's `paginate()` (`/projects/2/`, ...)
 - **Self-Hosted (/self-hosted)** - Gallery of self-hosted open-source projects running on personal infrastructure
 - **404** - Styled not-found page, excluded from search indexing
 
@@ -98,7 +108,8 @@ To customize the content:
 1. **Personal Information**: Edit `src/data/aboutMe.json`
 2. **Projects**: Update `src/data/projects.json`
 3. **Self-Hosted Projects**: Update `src/data/selfHostedProjects.json`
-4. **Profile Image**: Replace `public/images/profile.webp`
+4. **Profile Image**: Replace `src/assets/profile.webp` (square, at least 600px); the responsive sizes and
+   the social-preview JPEG are generated from it at build time
 5. **Styling**: Modify CSS files in `src/styles/`
 6. **Font**: Replace `src/fonts/lato-latin-400.woff2` and update the `@font-face` block at the top of
    `src/styles/global.css`. Note that Lato ships no 500 weight - the site uses 400 throughout; add a

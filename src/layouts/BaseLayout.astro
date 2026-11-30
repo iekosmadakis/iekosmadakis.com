@@ -1,15 +1,20 @@
 ---
+import { getImage } from 'astro:assets';
+import '../styles/global.css';
+import latoWoff2 from '../fonts/lato-latin-400.woff2?url';
+import profileImage from '../assets/profile.webp';
+
 const {
   title = 'Personal Card',
   description = 'My professional card and portfolio',
   isPerson = false,
   noindex = false,
 } = Astro.props;
-import '../styles/global.css';
-import latoWoff2 from '../fonts/lato-latin-400.woff2?url';
 
 const canonicalURL = new URL(Astro.url.pathname, Astro.site);
-const ogImage = new URL('/images/profile.webp', Astro.site);
+// Social previews get a JPEG copy: LinkedIn's link-preview crawler does not reliably render WebP.
+const ogImage = await getImage({ src: profileImage, format: 'jpg' });
+const ogImageURL = new URL(ogImage.src, Astro.site);
 const ogImageAlt = 'Profile photo of Ioannis E. Kosmadakis';
 const currentYear = new Date().getFullYear();
 ---
@@ -23,37 +28,37 @@ const currentYear = new Date().getFullYear();
     <meta name="robots" content={noindex ? 'noindex, follow' : 'index, follow'}>
     <meta name="theme-color" content="#024945">
 
-    <!-- Open Graph / Social Media -->
+    {/* Open Graph / Social Media */}
     <meta property="og:title" content={title}>
     <meta property="og:description" content={description}>
-    <meta property="og:url" content={canonicalURL}>
+    {!noindex && <meta property="og:url" content={canonicalURL}>}
     <meta property="og:type" content="website">
-    <meta property="og:image" content={ogImage}>
-    <meta property="og:image:type" content="image/webp">
-    <meta property="og:image:width" content="1122">
-    <meta property="og:image:height" content="1122">
+    <meta property="og:image" content={ogImageURL}>
+    <meta property="og:image:type" content="image/jpeg">
+    <meta property="og:image:width" content={ogImage.attributes.width}>
+    <meta property="og:image:height" content={ogImage.attributes.height}>
     <meta property="og:image:alt" content={ogImageAlt}>
     <meta property="og:locale" content="en_US">
 
-    <!-- Twitter Card -->
+    {/* Twitter Card */}
     <meta name="twitter:card" content="summary">
     <meta name="twitter:title" content={title}>
     <meta name="twitter:description" content={description}>
-    <meta name="twitter:image" content={ogImage}>
+    <meta name="twitter:image" content={ogImageURL}>
     <meta name="twitter:image:alt" content={ogImageAlt}>
 
-    <!-- Canonical URL -->
-    <link rel="canonical" href={canonicalURL}>
+    {/* Canonical URL (omitted on noindex pages such as the 404, whose own URL is not a real page) */}
+    {!noindex && <link rel="canonical" href={canonicalURL}>}
 
-    <!-- Favicon -->
+    {/* Favicon */}
     <link rel="icon" type="image/x-icon" href="/favicon.ico">
 
-    <!-- Fonts (self-hosted; crossorigin is required even same-origin or the font is fetched twice) -->
+    {/* Fonts (self-hosted; crossorigin is required even same-origin or the font is fetched twice) */}
     <link rel="preload" href={latoWoff2} as="font" type="font/woff2" crossorigin>
 
     <title>{title}</title>
-    
-    <!-- Structured Data -->
+
+    {/* Structured Data */}
     {isPerson && (
       <script type="application/ld+json" set:html={JSON.stringify({
         "@context": "https://schema.org",
@@ -61,7 +66,7 @@ const currentYear = new Date().getFullYear();
         "name": "Ioannis E. Kosmadakis",
         "jobTitle": "Senior ServiceNow Technical Consultant | R&D Engineer",
         "url": "https://iekosmadakis.com",
-        "image": "https://iekosmadakis.com/images/profile.webp",
+        "image": ogImageURL.href,
         "sameAs": [
           "https://www.linkedin.com/in/iekosmadakis/",
           "https://github.com/iekosmadakis/"

@@ -1,4 +1,5 @@
 ---
+import { Image } from 'astro:assets';
 import Icon from './Icon.astro';
 
 const { name, position, aboutMe, linkedin, github, profileImage } = Astro.props;
@@ -28,7 +29,7 @@ import '../styles/card.css';
                 </div>
             </div>
             <div class="icons">
-                <a href="/projects" class="hover-text" aria-label="View Projects">
+                <a href="/projects/" class="hover-text" aria-label="View Projects">
                     <span class="tooltip-text">Projects</span>
                     <Icon name="folder" />
                 </a>
@@ -43,11 +44,14 @@ import '../styles/card.css';
             </div>
         </div>
         <div class="image">
-            <img
+            {/* Candidates cover the 90/140/200px CSS sizes at 1x-3x DPR; keep `sizes` in sync with card.css. */}
+            <Image
                 src={profileImage}
                 alt="Profile photo of Ioannis E. Kosmadakis"
-                width="1122"
-                height="1122"
+                width={200}
+                widths={[160, 200, 280, 400, 600]}
+                sizes="(max-width: 576px) 90px, (max-width: 768px) 140px, 200px"
+                loading="eager"
                 decoding="async"
                 fetchpriority="high"
             />

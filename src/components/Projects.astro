@@ -1,60 +1,37 @@
 ---
 import Icon from './Icon.astro';
+import ProjectCard from './ProjectCard.astro';
 
 const { projects, currentPage, totalPages } = Astro.props;
+const pageHref = (page) => (page === 1 ? '/projects/' : `/projects/${page}/`);
 
 import '../styles/projects.css';
 ---
-
 <div class="container">
     <div class="projects-container">
         <div class="projects-header">
             <h1>My Projects</h1>
             <p>Here are some of the projects I have worked on. Feedback and suggestions are always welcome!</p>
         </div>
-
         <div class="projects-grid">
-            {projects.map(project => (
-                <div class="project-card">
-                    <h2>{project.title}</h2>
-                    <p>{project.description}</p>
-                    <div class="project-links">
-                        <a href={project.url} class="project-link" target="_blank" rel="noopener noreferrer" aria-label={`View ${project.title} live demo`}>
-                            <Icon name="globe" />
-                            View Project
-                        </a>
-                        {project.github ? (
-                            <a href={project.github} class="project-link" target="_blank" rel="noopener noreferrer" aria-label={`View ${project.title} source code on GitHub`}>
-                                <Icon name="github" />
-                                GitHub
-                            </a>
-                        ) : (
-                            <span class="project-link disabled" aria-label="Private repository">
-                                <Icon name="github" />
-                                Private
-                            </span>
-                        )}
-                    </div>
-                </div>
-            ))}
+            {projects.map(project => <ProjectCard project={project} />)}
         </div>
-
         {totalPages > 1 && (
-            <div class="pagination">
+            <nav class="pagination" aria-label="Pagination">
                 {Array.from({ length: totalPages }, (_, i) => i + 1).map(page => (
                     <a
-                        href={page === 1 ? '/projects' : `/projects/${page}`}
+                        href={pageHref(page)}
                         class:list={['pagination-link', { active: page === currentPage }]}
                         aria-label={`Go to page ${page}`}
+                        aria-current={page === currentPage ? 'page' : undefined}
                     >
                         {page}
                     </a>
                 ))}
-            </div>
+            </nav>
         )}
-
-        <div class="back-home">
-            <a href="/self-hosted" class="back-link">
+        <nav class="back-home" aria-label="Site">
+            <a href="/self-hosted/" class="back-link">
                 <Icon name="server" />
                 Self-Hosted Projects
             </a>
@@ -62,6 +39,6 @@ import '../styles/projects.css';
                 <Icon name="arrow-left" />
                 Back to Home
             </a>
-        </div>
+        </nav>
     </div>
 </div>

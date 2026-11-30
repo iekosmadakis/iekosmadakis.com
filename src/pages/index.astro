@@ -2,6 +2,7 @@
 import BaseLayout from "../layouts/BaseLayout.astro";
 import Card from "../components/Card.astro";
 import aboutMeData from "../data/aboutMe.json";
+import profileImage from "../assets/profile.webp";
 ---
 
 <BaseLayout 
@@ -15,6 +16,6 @@ import aboutMeData from "../data/aboutMe.json";
     aboutMe={aboutMeData}
     linkedin="https://www.linkedin.com/in/iekosmadakis/"
     github="https://github.com/iekosmadakis/"
-    profileImage="/images/profile.webp"
+    profileImage={profileImage}
   />
 </BaseLayout>
