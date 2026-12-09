@@ -8,7 +8,6 @@ A modern, responsive professional card/portfolio website built with Astro. This 
 - 🎨 Stylish design with gradient card and dark theme
 - 📱 Fully responsive layout across all devices
 - 🗂️ Projects showcase page
-- 🖥️ Self-hosted projects gallery
 - 🔧 Customizable content through JSON data files
 - 🎯 Comprehensive SEO optimization
 - 💎 Elegant translucent card surfaces
@@ -69,12 +68,10 @@ professional-card/
 │   │   ├── Card.astro
 │   │   ├── Icon.astro
 │   │   ├── ProjectCard.astro
-│   │   ├── Projects.astro
-│   │   └── SelfHostedProjects.astro
+│   │   └── Projects.astro
 │   ├── data/
 │   │   ├── aboutMe.json
-│   │   ├── projects.json
-│   │   └── selfHostedProjects.json
+│   │   └── projects.json
 │   ├── fonts/
 │   │   └── lato-latin-400.woff2
 │   ├── layouts/
@@ -83,8 +80,7 @@ professional-card/
 │   │   ├── projects/
 │   │   │   └── [...page].astro
 │   │   ├── 404.astro
-│   │   ├── index.astro
-│   │   └── self-hosted.astro
+│   │   └── index.astro
 │   └── styles/
 │       ├── global.css
 │       ├── card.css
@@ -99,7 +95,6 @@ professional-card/
 
 - **Home (/)** - Main professional card with personal information and social links
 - **Projects (/projects/)** - Showcase of featured projects with live demos and GitHub links, paginated 4 per page with Astro's `paginate()` (`/projects/2/`, ...)
-- **Self-Hosted (/self-hosted)** - Gallery of self-hosted open-source projects running on personal infrastructure
 - **404** - Styled not-found page, excluded from search indexing
 
 ## Customization
@@ -108,11 +103,10 @@ To customize the content:
 
 1. **Personal Information**: Edit `src/data/aboutMe.json`
 2. **Projects**: Update `src/data/projects.json`
-3. **Self-Hosted Projects**: Update `src/data/selfHostedProjects.json`
-4. **Profile Image**: Replace `src/assets/profile.webp` (square, at least 600px); the responsive sizes and
+3. **Profile Image**: Replace `src/assets/profile.webp` (square, at least 600px); the responsive sizes and
    the social-preview JPEG are generated from it at build time
-5. **Styling**: Modify CSS files in `src/styles/`
-6. **Font**: Replace `src/fonts/lato-latin-400.woff2` and update the `@font-face` block at the top of
+4. **Styling**: Modify CSS files in `src/styles/`
+5. **Font**: Replace `src/fonts/lato-latin-400.woff2` and update the `@font-face` block at the top of
    `src/styles/global.css`. Note that Lato ships no 500 weight - the site uses 400 throughout; add a
    second `@font-face` (weight 700) if you want bolder headings.
 

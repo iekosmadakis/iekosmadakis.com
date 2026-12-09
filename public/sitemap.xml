@@ -8,20 +8,14 @@
   </url>
   <url>
     <loc>https://iekosmadakis.com/projects/</loc>
-    <lastmod>2026-08-25</lastmod>
+    <lastmod>2026-12-09</lastmod>
     <priority>0.8</priority>
     <changefreq>monthly</changefreq>
   </url>
   <url>
     <loc>https://iekosmadakis.com/projects/2/</loc>
-    <lastmod>2026-08-08</lastmod>
+    <lastmod>2026-12-09</lastmod>
     <priority>0.8</priority>
-    <changefreq>monthly</changefreq>
-  </url>
-  <url>
-    <loc>https://iekosmadakis.com/self-hosted/</loc>
-    <lastmod>2026-08-08</lastmod>
-    <priority>0.6</priority>
     <changefreq>monthly</changefreq>
   </url>
 </urlset>
