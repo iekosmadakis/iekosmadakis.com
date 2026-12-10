@@ -1,17 +1,19 @@
-# Professional Card Website
+# iekosmadakis.com
 
-A modern, responsive professional card/portfolio website built with Astro. This project showcases professional information, skills, and contact details in an elegant and interactive way.
+Personal website of Ioannis E. Kosmadakis, built with Astro. The design, "Signal", reads like an
+engineering datasheet crossed with an oscilloscope: a light "paper" theme and a dark "scope" theme, a
+specifications table, a time axis of milestones, and figures generated at build time.
 
 ## Features
 
-- 🚀 Built with Astro for optimal performance
-- 🎨 Stylish design with gradient card and dark theme
-- 📱 Fully responsive layout across all devices
-- 🗂️ Projects showcase page
-- 🔧 Customizable content through JSON data files
-- 🎯 Comprehensive SEO optimization
-- 💎 Elegant translucent card surfaces
-- ♿ Enhanced accessibility with ARIA labels
+- 🚀 Static Astro build: every page ships its CSS inline, and the only JavaScript is two small inline scripts for the theme and printing
+- 🌗 Light and dark themes that follow the system, with a manual toggle and a circular reveal
+- 📈 Generative SVG drawn at build time: the hero waveform, a Lissajous signature per project, the 404 flatline
+- 🗂️ Projects page with category filters that work without JavaScript (radio inputs and `:has()`)
+- 🖨️ Print stylesheet: the home page prints as a one-page A4 profile (the "PDF" button in the header)
+- ↔️ Cross-document view transitions and scroll-driven reveals, only when reduced motion is not requested
+- 🎯 SEO: canonical URLs, Open Graph and Twitter cards, JSON-LD `Person`, sitemap
+- ♿ Accessibility: skip link, landmarks, visible focus styles, AA contrast in both themes
 
 ## Installation
 
@@ -20,43 +22,47 @@ same major version.
 
 ```bash
 # Clone the repository
-git clone https://github.com/iekosmadakis/professional-card.git
+git clone https://github.com/iekosmadakis/iekosmadakis.com.git
 
 # Navigate to project directory
-cd professional-card
+cd iekosmadakis.com
 
 # Install dependencies
 npm install
 
-# Run development server
+# Run development server (http://localhost:4321)
 npm run dev
 
-# Build for production
+# Build for production, then serve the build locally
 npm run build
+npm run preview
 ```
 
 ## Technologies Used
 
 - **Astro** - Static site generator
-- **TypeScript** - Type-safe JavaScript
-- **CSS3** - Custom styling with modern features
-- **Bootstrap Icons** - Inlined as SVG paths in `Icon.astro` (no runtime dependency)
-- **Lato** - Self-hosted latin subset (SIL Open Font License 1.1), preloaded and served from the same origin
-- **astro:assets** - Generates the responsive profile image (`srcset`, 160-600px WebP) and the JPEG used for social previews at build time
+- **TypeScript** - Data helpers and the build-time SVG generators in `src/lib/`
+- **CSS** - `light-dark()` colour tokens, container queries, `:has()`, `@starting-style`, and scroll-driven
+  animations as progressive enhancement
+- **Geist and Geist Mono** - Self-hosted latin subsets (SIL Open Font License 1.1) through Astro's Fonts API,
+  which preloads them and generates metric-matched fallbacks so the font swap does not shift the layout
+- **Feather Icons and Bootstrap Icons** (MIT) - Inlined as SVG in `Icon.astro` (no runtime dependency)
+- **astro:assets** - Generates the responsive profile image (`srcset`, 160-640px WebP) and the JPEG used for
+  social previews at build time
 
 The built site makes **no third-party requests** - all CSS is inlined into the HTML and the only
-subresources are the self-hosted font and the responsive profile image. In production, Cloudflare's proxy
+subresources are the self-hosted fonts and the responsive profile image. In production, Cloudflare's proxy
 injects its Web Analytics beacon (and, on the homepage, its JavaScript bot-detection script); those come
 from the Cloudflare dashboard settings, not from this repository.
 
-Security headers (clickjacking protection, `nosniff`, referrer and permissions policies, COOP) are set in
-`vercel.json`. The Content-Security-Policy deliberately has no `script-src`, so it cannot block the scripts
-Cloudflare injects.
+Security headers (clickjacking protection, `nosniff`, referrer and permissions policies, COOP) and the
+redirect for the retired `/projects/2/` page are set in `vercel.json`. The Content-Security-Policy
+deliberately has no `script-src`, so it cannot block the scripts Cloudflare injects.
 
 ## Project Structure
 
 ```
-professional-card/
+iekosmadakis.com/
 ├── public/
 │   ├── favicon.ico
 │   ├── robots.txt
@@ -65,26 +71,27 @@ professional-card/
 │   ├── assets/
 │   │   └── profile.webp
 │   ├── components/
-│   │   ├── Card.astro
+│   │   ├── Footer.astro
+│   │   ├── Header.astro
 │   │   ├── Icon.astro
 │   │   ├── ProjectCard.astro
-│   │   └── Projects.astro
+│   │   ├── SectionHead.astro
+│   │   └── ThemeToggle.astro
 │   ├── data/
-│   │   ├── aboutMe.json
+│   │   ├── profile.json
 │   │   └── projects.json
-│   ├── fonts/
-│   │   └── lato-latin-400.woff2
 │   ├── layouts/
-│   │   └── BaseLayout.astro
+│   │   └── Base.astro
+│   ├── lib/
+│   │   ├── signal.ts
+│   │   └── site.ts
 │   ├── pages/
-│   │   ├── projects/
-│   │   │   └── [...page].astro
 │   │   ├── 404.astro
-│   │   └── index.astro
+│   │   ├── index.astro
+│   │   └── projects.astro
 │   └── styles/
-│       ├── global.css
-│       ├── card.css
-│       └── projects.css
+│       ├── base.css
+│       └── signal.css
 ├── astro.config.mjs
 ├── package.json
 ├── tsconfig.json
@@ -93,26 +100,22 @@ professional-card/
 
 ## Pages
 
-- **Home (/)** - Main professional card with personal information and social links
-- **Projects (/projects/)** - Showcase of featured projects with live demos and GitHub links, paginated 4 per page with Astro's `paginate()` (`/projects/2/`, ...)
-- **404** - Styled not-found page, excluded from search indexing
+- **Home (/)** - Hero, profile with a specifications table, featured projects, the record time axis and
+  contact links
+- **Projects (/projects/)** - All projects on one page with category filters; the old paginated
+  `/projects/2/` redirects here
+- **404** - "Signal lost." page, excluded from search indexing
 
 ## Customization
 
-To customize the content:
-
-1. **Personal Information**: Edit `src/data/aboutMe.json`
-2. **Projects**: Update `src/data/projects.json`
-3. **Profile Image**: Replace `src/assets/profile.webp` (square, at least 600px); the responsive sizes and
+1. **Profile, milestones and links**: Edit `src/data/profile.json`. `highlights` are listed newest first;
+   the time axis shows them oldest first and marks the newest one
+2. **Projects**: Update `src/data/projects.json`. `featured: true` puts a project on the home page, and each
+   project's generative signature is seeded from its `slug`
+3. **Profile Image**: Replace `src/assets/profile.webp` (square, at least 640px); the responsive sizes and
    the social-preview JPEG are generated from it at build time
-4. **Styling**: Modify CSS files in `src/styles/`
-5. **Font**: Replace `src/fonts/lato-latin-400.woff2` and update the `@font-face` block at the top of
-   `src/styles/global.css`. Note that Lato ships no 500 weight - the site uses 400 throughout; add a
-   second `@font-face` (weight 700) if you want bolder headings.
-
-## Development
-
-The project uses Astro's static site generation capabilities with TypeScript for type safety. The styling is handled through custom CSS with modern features like gradients, backdrop filters, and smooth animations.
+4. **Colours and layout**: Edit the tokens at the top of `src/styles/signal.css`
+5. **Fonts**: Change the `fonts` entries in `astro.config.mjs`
 
 ## License
 

@@ -1,0 +1,75 @@
+---
+/* Projects archive with zero-JS category filters. */
+import Base from '../layouts/Base.astro';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import ProjectCard from '../components/ProjectCard.astro';
+import Icon from '../components/Icon.astro';
+import { categories, categorySlug, pageTitle, profile, projects } from '../lib/site';
+import { signatures } from '../lib/signal';
+
+const sigs = signatures(projects.map((p) => p.slug));
+const filters = categories.map((name) => ({
+  name,
+  slug: categorySlug(name),
+  count: projects.filter((p) => p.category === name).length,
+}));
+
+// One rule per category: when its radio is checked, hide every card of another category.
+const filterCss = filters
+  .map(
+    ({ slug }) =>
+      `.sig-filterable:has(#filter-${slug}:checked) .sig-cards--all > li:not([data-category="${slug}"]){display:none}`,
+  )
+  .join('');
+---
+
+<Base
+  title={pageTitle('Projects')}
+  description="Projects by Ioannis E. Kosmadakis: ServiceNow tooling, security platforms and web applications, with live demos and source code."
+>
+  <style slot="head" is:inline set:html={filterCss}></style>
+
+  <Header />
+
+  <main id="main" class="wrap">
+    <header class="sig-page__head">
+      <p class="sig-label">{profile.initials} / Projects</p>
+      <h1 class="sig-page__title">Projects</h1>
+      <p class="sig-page__lead">Here are some of the projects I have worked on. Feedback and suggestions are always welcome!</p>
+    </header>
+
+    <div class="sig-filterable">
+      <fieldset class="sig-filters">
+        <legend class="visually-hidden">Filter projects by category</legend>
+        <input type="radio" name="category" id="filter-all" checked />
+        <label for="filter-all">All <span>{projects.length}</span></label>
+        {filters.map((f) => (
+          <Fragment>
+            <input type="radio" name="category" id={`filter-${f.slug}`} />
+            <label for={`filter-${f.slug}`}>{f.name} <span>{f.count}</span></label>
+          </Fragment>
+        ))}
+      </fieldset>
+
+      <ul class="sig-cards sig-cards--all" role="list">
+        {projects.map((project, i) => (
+          <li data-category={categorySlug(project.category)}>
+            <ProjectCard
+              project={project}
+              signature={sigs.get(project.slug)!}
+              index={String(i + 1).padStart(2, '0')}
+              headingLevel="h2"
+            />
+          </li>
+        ))}
+      </ul>
+    </div>
+
+    <nav class="sig-page__back" aria-label="Back">
+      <a class="sig-btn" href="/"><Icon name="arrow-left" />Back to profile</a>
+    </nav>
+  </main>
+
+  <Footer />
+</Base>

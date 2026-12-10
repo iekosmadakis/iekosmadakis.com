@@ -1,0 +1,68 @@
+{
+  "name": "Ioannis E. Kosmadakis",
+  "firstName": "Ioannis",
+  "initials": "IEK",
+  "title": "Senior ServiceNow Technical Consultant",
+  "secondaryTitle": "R&D Engineer",
+  "jobTitle": "Senior ServiceNow Technical Consultant | R&D Engineer",
+  "company": {
+    "name": "IEK Technology & Consulting L.P.",
+    "shortName": "IEK Technology & Consulting"
+  },
+  "intro": "I’m Ioannis, a Senior Technical Consultant and ServiceNow Developer specializing in SPM, ITSM, and SecOps. I design and build enterprise solutions that combine ServiceNow’s out-of-the-box capabilities with targeted custom development, focusing on workflow automation, scalability, and long-term maintainability.",
+  "research": "Beyond enterprise platforms, my interests include vulnerability management, LLMs, parameter-efficient and task-specialized models, computer vision, and AI-driven decision-support systems. I’m particularly interested in turning research concepts into practical, reliable systems that work beyond controlled environments.",
+  "values": "I value straightforward engineering, thoughtful automation, and solutions built to perform under real-world conditions.",
+  "closingNote": "For collaboration or technical discussions, you can reach out to me via LinkedIn or explore a selection of my work and projects on this site.",
+  "role": "Senior Technical Consultant & ServiceNow Developer",
+  "platform": {
+    "name": "ServiceNow",
+    "modules": ["SPM", "ITSM", "SecOps"]
+  },
+  "approach": "Out-of-the-box capabilities, combined with targeted custom development",
+  "focus": ["Workflow automation", "Scalability", "Long-term maintainability"],
+  "interests": [
+    "Vulnerability management",
+    "LLMs",
+    "Parameter-efficient & task-specialized models",
+    "Computer vision",
+    "AI-driven decision support"
+  ],
+  "education": "BSc & MSc, Electrical & Computer Engineering",
+  "links": {
+    "linkedin": "https://www.linkedin.com/in/iekosmadakis/",
+    "github": "https://github.com/iekosmadakis/"
+  },
+  "highlights": [
+    {
+      "year": "2026",
+      "title": "Founded IEK Technology & Consulting",
+      "detail": "Freelance ServiceNow, security & internal tools"
+    },
+    {
+      "year": "2025",
+      "title": "ServiceNow Rising Star"
+    },
+    {
+      "year": "2023",
+      "title": "World Robot Olympiad",
+      "detail": "2nd place"
+    },
+    {
+      "year": "2022",
+      "title": "Forbes 30 Under 30"
+    },
+    {
+      "year": "2021",
+      "title": "BSc & MSc",
+      "detail": "Electrical & Computer Engineering"
+    },
+    {
+      "year": "2019",
+      "title": "Startup co-founder"
+    },
+    {
+      "year": "2017–18",
+      "title": "3 academic papers"
+    }
+  ]
+}

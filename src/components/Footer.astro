@@ -1,0 +1,14 @@
+---
+import Icon from './Icon.astro';
+import { profile } from '../lib/site';
+
+const year = new Date().getFullYear();
+---
+
+<footer class="sig-footer">
+  <div class="wrap sig-footer__inner">
+    <p>© {year} {profile.name}</p>
+    <p class="sig-footer__colophon">Set in Geist &amp; Geist Mono. Figures generated at build time.</p>
+    <a class="sig-footer__top" href="#main">Back to top<Icon name="arrow-up" /></a>
+  </div>
+</footer>

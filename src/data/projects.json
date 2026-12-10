@@ -1,40 +1,71 @@
 {
+  "categories": ["ServiceNow", "Security", "Web apps"],
   "projects": [
     {
-      "title": "GlideAware Studio™ - Productivity Suite for ServiceNow",
+      "slug": "glideaware-studio",
+      "name": "GlideAware Studio™",
+      "tagline": "Productivity Suite for ServiceNow",
       "description": "A privacy-first web tool for ServiceNow developers and consultants to analyze, refine, and debug scripts, all offline. It pairs script analysis with Kanban-style task tracking, rich text documentation, and freeform sketching.",
+      "category": "ServiceNow",
+      "tags": ["Developer tools", "Privacy-first", "Offline"],
       "url": "https://glideaware.iekosmadakis.com/",
-      "github": null
+      "github": null,
+      "featured": true
     },
     {
-      "title": "PassShare - Secure Password Sharing",
+      "slug": "passshare",
+      "name": "PassShare",
+      "tagline": "Secure Password Sharing",
       "description": "A modern, enterprise-grade password sharing application built with security-first principles. PassShare enables secure, one-time password sharing through client-side encryption and ephemeral links that automatically self-destruct after access.",
+      "category": "Security",
+      "tags": ["Client-side encryption", "One-time links"],
       "url": "https://passshare.iekosmadakis.com/",
-      "github": "https://github.com/iekosmadakis/passshare"
+      "github": "https://github.com/iekosmadakis/passshare",
+      "featured": true
     },
     {
-      "title": "ExploitSignal™ - Vulnerability Intelligence Platform",
+      "slug": "exploitsignal",
+      "name": "ExploitSignal™",
+      "tagline": "Vulnerability Intelligence Platform",
       "description": "An aggregator of 22 public CVE, exploit, and threat feeds that scores every vulnerability into a single record, so a team can see what to fix first and exactly why. Ships with triage workflows, a scoped REST API, and an ordered change feed for downstream tooling.",
+      "category": "Security",
+      "tags": ["22 threat feeds", "Triage workflows", "REST API"],
       "url": "https://exploitsignal.org/",
-      "github": null
+      "github": null,
+      "featured": true
     },
     {
-      "title": "OClocked - Timezone Dashboard",
+      "slug": "oclocked",
+      "name": "OClocked",
+      "tagline": "Timezone Dashboard",
       "description": "A minimal timezone dashboard for viewing and comparing time zones across the world. Browse cities by region, compare local times, and manage favorite timezones.",
+      "category": "Web apps",
+      "tags": ["Time zones", "Dashboard"],
       "url": "https://oclocked.iekosmadakis.com/",
-      "github": "https://github.com/iekosmadakis/oclocked"
+      "github": "https://github.com/iekosmadakis/oclocked",
+      "featured": false
     },
     {
-      "title": "3D Dice Roller - Dice Throwing Simulation",
+      "slug": "dice-roller",
+      "name": "3D Dice Roller",
+      "tagline": "Dice Throwing Simulation",
       "description": "A modern, interactive 3D dice rolling application built with React, Three.js and CANNON.js. Experience realistic physics-based dice rolling with a beautiful user interface.",
+      "category": "Web apps",
+      "tags": ["React", "Three.js", "CANNON.js"],
       "url": "https://dice-roller.iekosmadakis.com/",
-      "github": "https://github.com/iekosmadakis/dice-roller"
+      "github": "https://github.com/iekosmadakis/dice-roller",
+      "featured": false
     },
     {
-      "title": "Professional Card - Personal Portfolio Website",
-      "description": "A modern, responsive professional card/portfolio website built with Astro. This project showcases professional information, skills, and contact details in an elegant and interactive way.",
+      "slug": "iekosmadakis-com",
+      "name": "iekosmadakis.com",
+      "tagline": "Personal Website",
+      "description": "The personal website you are on, designed like an engineering datasheet. Built with Astro, it generates its figures at build time, filters projects without JavaScript, offers light and dark themes, and prints as a one-page profile.",
+      "category": "Web apps",
+      "tags": ["Astro", "Generative SVG", "One-page print"],
       "url": "https://iekosmadakis.com/",
-      "github": "https://github.com/iekosmadakis/professional-card"
+      "github": "https://github.com/iekosmadakis/iekosmadakis.com",
+      "featured": false
     }
   ]
 }

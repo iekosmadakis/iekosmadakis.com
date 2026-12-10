@@ -1,21 +1,208 @@
 ---
-import BaseLayout from "../layouts/BaseLayout.astro";
-import Card from "../components/Card.astro";
-import aboutMeData from "../data/aboutMe.json";
-import profileImage from "../assets/profile.webp";
+/* Home: an engineering datasheet crossed with an oscilloscope ("Signal"). */
+import { Image } from 'astro:assets';
+import Base from '../layouts/Base.astro';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import SectionHead from '../components/SectionHead.astro';
+import ProjectCard from '../components/ProjectCard.astro';
+import Icon from '../components/Icon.astro';
+import profileImage from '../assets/profile.webp';
+import {
+  displayUrl,
+  featuredProjects,
+  highlightsChronological,
+  homeDescription,
+  pageTitle,
+  profile,
+  projects,
+} from '../lib/site';
+import { signatures, waveform } from '../lib/signal';
+
+const wideWave = waveform({ width: 1200, height: 200, samples: 320, cycles: 7 });
+const narrowWave = waveform({ width: 600, height: 240, samples: 200, cycles: 4 });
+const sigs = signatures(projects.map((p) => p.slug));
+const order = (slug: string) => String(projects.findIndex((p) => p.slug === slug) + 1).padStart(2, '0');
 ---
 
-<BaseLayout 
-  title="Ioannis E. Kosmadakis | ServiceNow Consultant & R&D Engineer" 
-  description="Explore Ioannis E. Kosmadakis’s portfolio: ServiceNow expert (SPM, ITSM, SecOps) and R&D engineer focused on automation, innovation and enterprise solutions."
-  isPerson={true}
->
-  <Card
-    name="Ioannis E. Kosmadakis"
-    position="Senior ServiceNow Technical Consultant | R&D Engineer"
-    aboutMe={aboutMeData}
-    linkedin="https://www.linkedin.com/in/iekosmadakis/"
-    github="https://github.com/iekosmadakis/"
-    profileImage={profileImage}
-  />
-</BaseLayout>
+<Base title={pageTitle()} description={homeDescription} isPerson>
+  <Header printable />
+
+  <main id="main">
+    <section class="sig-hero wrap" aria-labelledby="hero-title">
+      <div class="sig-hero__meta">
+        <span>{profile.initials} / Profile</span>
+        <span class="sig-status"><span class="sig-status__dot" aria-hidden="true"></span>Freelance · {profile.company.shortName}</span>
+      </div>
+
+      <div class="sig-hero__grid">
+        <div class="sig-hero__text">
+          <h1 class="sig-hero__name" id="hero-title">
+            <span>Ioannis E.</span>{' '}<span>Kosmadakis</span>
+          </h1>
+          <p class="sig-hero__role">
+            {profile.title} <span class="sig-amp">&amp;</span> {profile.secondaryTitle}
+          </p>
+          <p class="sig-hero__lead">{profile.values}</p>
+          <div class="sig-actions">
+            <a class="sig-btn sig-btn--primary" href="#work">Selected work<Icon name="arrow-down" /></a>
+            <a class="sig-btn" href={profile.links.linkedin} target="_blank" rel="noopener noreferrer">
+              Connect on LinkedIn<Icon name="arrow-up-right" />
+            </a>
+          </div>
+        </div>
+
+        <figure class="sig-portrait">
+          <div class="sig-portrait__frame">
+            <Image
+              class="sig-portrait__img"
+              src={profileImage}
+              alt={`Portrait of ${profile.name}`}
+              width={320}
+              height={320}
+              widths={[160, 240, 320, 480, 640]}
+              sizes="(max-width: 820px) 112px, 300px"
+              loading="eager"
+              fetchpriority="high"
+              decoding="async"
+            />
+          </div>
+          <figcaption><span>Fig. 1</span>I. E. Kosmadakis</figcaption>
+        </figure>
+      </div>
+
+      <figure class="sig-scope">
+        <div class="sig-scope__screen">
+          <svg class="sig-scope__svg sig-scope__svg--wide" viewBox="0 0 1200 200" aria-hidden="true">
+            <path id="wave-wide" class="sig-scope__trace" d={wideWave} pathLength="1" />
+            <g class="sig-scope__probe">
+              <circle r="11" class="sig-scope__halo" />
+              <circle r="4.5" />
+              <animateMotion dur="9s" begin="2.2s" repeatCount="indefinite" calcMode="linear">
+                <mpath href="#wave-wide" />
+              </animateMotion>
+            </g>
+          </svg>
+          <svg class="sig-scope__svg sig-scope__svg--narrow" viewBox="0 0 600 240" aria-hidden="true">
+            <path id="wave-narrow" class="sig-scope__trace" d={narrowWave} pathLength="1" />
+            <g class="sig-scope__probe">
+              <circle r="16" class="sig-scope__halo" />
+              <circle r="7" />
+              <animateMotion dur="7s" begin="2.2s" repeatCount="indefinite" calcMode="linear">
+                <mpath href="#wave-narrow" />
+              </animateMotion>
+            </g>
+          </svg>
+        </div>
+        <figcaption class="sig-scope__caption">
+          <span class="sig-scope__end">Research concept</span>
+          <span class="sig-scope__note"><span>Fig. 2</span> Turning research concepts into practical, reliable systems.</span>
+          <span class="sig-scope__end sig-scope__end--out">Reliable system</span>
+        </figcaption>
+      </figure>
+    </section>
+
+    <section id="profile" class="sig-section wrap" aria-labelledby="profile-title">
+      <SectionHead index="01" title="Profile" id="profile-title" />
+      <div class="sig-profile sig-reveal">
+        <div class="sig-prose">
+          <p class="sig-prose__lead">{profile.intro}</p>
+          <p>{profile.research}</p>
+        </div>
+        <div class="sig-spec">
+          <p class="sig-spec__caption"><span>Table 1</span><span>Specifications</span></p>
+          <dl>
+            <div data-print="omit">
+              <dt>Role</dt>
+              <dd>{profile.role}</dd>
+            </div>
+            <div>
+              <dt>Platform</dt>
+              <dd>
+                {profile.platform.name}
+                <ul class="sig-chips" role="list" aria-label="Modules">
+                  {profile.platform.modules.map((m) => <li>{m}</li>)}
+                </ul>
+              </dd>
+            </div>
+            <div data-print="omit">
+              <dt>Approach</dt>
+              <dd>{profile.approach}</dd>
+            </div>
+            <div>
+              <dt>Focus</dt>
+              <dd>{profile.focus.join(' · ')}</dd>
+            </div>
+            <div>
+              <dt>Interests</dt>
+              <dd>{profile.interests.join(' · ')}</dd>
+            </div>
+            <div>
+              <dt>Education</dt>
+              <dd>{profile.education}</dd>
+            </div>
+          </dl>
+        </div>
+      </div>
+    </section>
+
+    <section id="work" class="sig-section wrap" aria-labelledby="work-title">
+      <SectionHead index="02" title="Selected work" id="work-title">
+        <a class="sig-head__link" href="/projects/">All {projects.length} projects<Icon name="arrow-right" /></a>
+      </SectionHead>
+      <ul class="sig-cards" role="list">
+        {featuredProjects.map((project) => (
+          <li class="sig-reveal">
+            <ProjectCard project={project} signature={sigs.get(project.slug)!} index={order(project.slug)} />
+          </li>
+        ))}
+      </ul>
+    </section>
+
+    <section id="record" class="sig-section wrap" aria-labelledby="record-title">
+      <SectionHead index="03" title="Record" id="record-title" />
+      <ol class="sig-record sig-reveal" role="list">
+        {highlightsChronological.map((h, i) => (
+          <li class:list={['sig-record__item', { 'is-latest': i === highlightsChronological.length - 1 }]}>
+            <span class="sig-record__year">{h.year}</span>
+            <span class="sig-record__tick" aria-hidden="true"></span>
+            <span class="sig-record__title">{h.title}</span>
+            {h.detail && <span class="sig-record__detail">{h.detail}</span>}
+          </li>
+        ))}
+      </ol>
+    </section>
+
+    <section id="contact" class="sig-section wrap" aria-labelledby="contact-title">
+      <SectionHead index="04" title="Contact" id="contact-title" />
+      <div class="sig-contact sig-reveal">
+        <p class="sig-contact__lead">{profile.closingNote}</p>
+        <ul class="sig-io" role="list">
+          <li>
+            <a href={profile.links.linkedin} target="_blank" rel="noopener noreferrer">
+              <span class="sig-io__port">LinkedIn</span>
+              <span class="sig-io__addr">{displayUrl(profile.links.linkedin)}</span>
+              <Icon name="arrow-up-right" />
+            </a>
+          </li>
+          <li>
+            <a href={profile.links.github} target="_blank" rel="noopener noreferrer">
+              <span class="sig-io__port">GitHub</span>
+              <span class="sig-io__addr">{displayUrl(profile.links.github)}</span>
+              <Icon name="arrow-up-right" />
+            </a>
+          </li>
+          <li>
+            <a href="/projects/">
+              <span class="sig-io__port">Projects</span>
+              <span class="sig-io__addr">iekosmadakis.com/projects</span>
+              <Icon name="arrow-right" />
+            </a>
+          </li>
+        </ul>
+      </div>
+    </section>
+  </main>
+
+  <Footer />
+</Base>

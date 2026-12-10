@@ -1,0 +1,179 @@
+/**
+ * Build-time generative SVG for the Signal design.
+ * Everything here runs during `astro build`; the browser only receives finished path data.
+ */
+
+/** FNV-1a 32-bit string hash: a stable seed per name. */
+export function hashString(input: string): number {
+  let h = 0x811c9dc5;
+  for (let i = 0; i < input.length; i++) {
+    h ^= input.charCodeAt(i);
+    h = Math.imul(h, 0x01000193);
+  }
+  return h >>> 0;
+}
+
+/** mulberry32: tiny deterministic PRNG, plenty for visuals. */
+export function prng(seed: number): () => number {
+  let a = seed >>> 0;
+  return () => {
+    a = (a + 0x6d2b79f5) >>> 0;
+    let t = a;
+    t = Math.imul(t ^ (t >>> 15), t | 1);
+    t ^= t + Math.imul(t ^ (t >>> 7), t | 61);
+    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+  };
+}
+
+const smoothstep = (edge0: number, edge1: number, x: number) => {
+  const t = Math.min(1, Math.max(0, (x - edge0) / (edge1 - edge0)));
+  return t * t * (3 - 2 * t);
+};
+
+const r1 = (n: number) => Math.round(n * 10) / 10;
+
+export interface WaveformOptions {
+  seed?: string;
+  width?: number;
+  height?: number;
+  samples?: number;
+  cycles?: number;
+}
+
+/**
+ * The hero figure: a noisy input that settles into a clean periodic signal,
+ * i.e. "turning research concepts into practical, reliable systems".
+ * Returns path data in a `0 0 width height` viewBox.
+ */
+export function waveform({
+  seed = 'ioannis-e-kosmadakis',
+  width = 1200,
+  height = 200,
+  samples = 320,
+  cycles = 7,
+}: WaveformOptions = {}): string {
+  const rand = prng(hashString(seed));
+  const knots = Array.from({ length: 96 }, () => rand() * 2 - 1);
+  const valueNoise = (x: number) => {
+    const i = Math.floor(x);
+    const f = x - i;
+    const a = knots[i % knots.length];
+    const b = knots[(i + 1) % knots.length];
+    const u = (1 - Math.cos(f * Math.PI)) / 2;
+    return a * (1 - u) + b * u;
+  };
+
+  const mid = height / 2;
+  const amp = height * 0.4;
+  const points: string[] = [];
+  for (let i = 0; i <= samples; i++) {
+    const t = i / samples;
+    const noise = 0.55 * valueNoise(t * 46) + 0.45 * (rand() * 2 - 1);
+    const clean = Math.sin(t * cycles * Math.PI * 2 - Math.PI / 2) * 0.92;
+    const m = smoothstep(0.26, 0.74, t);
+    // The noisy part loses energy as it "settles" so the hand-off reads as filtering.
+    const y = mid - amp * ((1 - m) * noise * (1 - 0.35 * t) + m * clean);
+    // One viewBox unit is about one CSS pixel here, so whole numbers are precise enough.
+    points.push(`${Math.round(t * width)} ${Math.round(y)}`);
+  }
+  // Implicit lineto: "M x0 y0 x1 y1 ..." is valid SVG and saves a byte per point.
+  return `M${points.join(' ')}`;
+}
+
+/** Frequency ratios that give pleasant, clearly distinct Lissajous figures. */
+const RATIOS: ReadonlyArray<readonly [number, number]> = [
+  [3, 2],
+  [5, 4],
+  [3, 4],
+  [1, 2],
+  [5, 6],
+  [2, 3],
+  [4, 5],
+  [1, 3],
+  [3, 5],
+];
+
+/** Phase offsets as eighths of π. 0, π/2 and π are skipped: they collapse some ratios into lines. */
+const PHASE_EIGHTHS = [1, 2, 3, 5, 6, 7];
+
+const PHASE_LABEL: Record<number, string> = {
+  1: 'π/8',
+  2: 'π/4',
+  3: '3π/8',
+  5: '5π/8',
+  6: '3π/4',
+  7: '7π/8',
+};
+
+export interface Lissajous {
+  d: string;
+  a: number;
+  b: number;
+  phase: string;
+}
+
+/**
+ * A Lissajous figure is "degenerate" (an open curve traced back and forth) when some instant t0
+ * is a turning point of both axes, i.e. cos(b·t0) = 0 and cos(a·t0 + δ) = 0. For δ = kπ/8 and
+ * coprime a, b that reduces to k·b/8 − b/2 + a/2 being an integer.
+ */
+const isDegenerate = (a: number, b: number, eighths: number) => {
+  const v = (eighths * b) / 8 - b / 2 + a / 2;
+  return Math.abs(v - Math.round(v)) < 1e-9;
+};
+
+/**
+ * An oscilloscope "signature" for each project: x = sin(a·t + δ), y = sin(b·t).
+ * The ratio and phase come from a hash of the project's slug; `taken` keeps the
+ * figures on one page distinct.
+ */
+export function lissajous(seed: string, taken: Set<string> = new Set(), size = 100, samples = 260): Lissajous {
+  const h = hashString(seed);
+  let ratioIndex = h % RATIOS.length;
+  while (taken.has(RATIOS[ratioIndex].join(':')) && taken.size < RATIOS.length) {
+    ratioIndex = (ratioIndex + 1) % RATIOS.length;
+  }
+  const [a, b] = RATIOS[ratioIndex];
+  taken.add(`${a}:${b}`);
+  // Start from the hashed phase and step to the next one until the figure is a closed curve.
+  let phaseIndex = (h >>> 8) % PHASE_EIGHTHS.length;
+  for (let tries = 0; tries < PHASE_EIGHTHS.length && isDegenerate(a, b, PHASE_EIGHTHS[phaseIndex]); tries++) {
+    phaseIndex = (phaseIndex + 1) % PHASE_EIGHTHS.length;
+  }
+  const eighths = PHASE_EIGHTHS[phaseIndex];
+  const delta = (eighths / 8) * Math.PI;
+
+  const c = size / 2;
+  const radius = size * 0.42;
+  const points: string[] = [];
+  for (let i = 0; i <= samples; i++) {
+    const t = (i / samples) * Math.PI * 2;
+    const x = c + radius * Math.sin(a * t + delta);
+    const y = c - radius * Math.sin(b * t);
+    points.push(`${r1(x)} ${r1(y)}`);
+  }
+  return { d: `M${points.join(' ')}Z`, a, b, phase: PHASE_LABEL[eighths] };
+}
+
+/** Lissajous signatures for a list of slugs, all distinct from each other. */
+export function signatures(slugs: string[]): Map<string, Lissajous> {
+  const taken = new Set<string>();
+  return new Map(slugs.map((slug) => [slug, lissajous(slug, taken)]));
+}
+
+/** A flat trace with one small blip: the 404 page's "signal lost". */
+export function flatline({ width = 1200, height = 120 } = {}): string {
+  const mid = height / 2;
+  const blipAt = width * 0.38;
+  const pts: Array<[number, number]> = [
+    [0, mid],
+    [blipAt - 24, mid],
+    [blipAt - 12, mid - height * 0.18],
+    [blipAt, mid + height * 0.32],
+    [blipAt + 10, mid - height * 0.42],
+    [blipAt + 20, mid + height * 0.12],
+    [blipAt + 30, mid],
+    [width, mid],
+  ];
+  return `M${pts.map(([x, y]) => `${r1(x)} ${r1(y)}`).join(' ')}`;
+}

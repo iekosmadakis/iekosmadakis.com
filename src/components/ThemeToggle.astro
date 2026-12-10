@@ -1,0 +1,15 @@
+---
+import Icon from './Icon.astro';
+
+interface Props {
+  class?: string;
+}
+
+const { class: className } = Astro.props;
+---
+
+<!-- Behaviour lives in the delegated handler in Base.astro (data-action="theme"). -->
+<button type="button" class:list={['theme-toggle', className]} data-action="theme" aria-label="Switch between light and dark theme">
+  <Icon name="moon" class="theme-toggle__moon" />
+  <Icon name="sun" class="theme-toggle__sun" />
+</button>

@@ -1,0 +1,16 @@
+---
+interface Props {
+  index: string;
+  title: string;
+  id: string;
+}
+
+const { index, title, id } = Astro.props;
+---
+
+<div class="sig-head">
+  <span class="sig-head__index" aria-hidden="true">{index}</span>
+  <h2 class="sig-head__title" id={id}>{title}</h2>
+  <span class="sig-head__rule" aria-hidden="true"></span>
+  <slot />
+</div>

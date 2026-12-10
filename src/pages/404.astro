@@ -1,32 +1,42 @@
 ---
-import BaseLayout from "../layouts/BaseLayout.astro";
-import Icon from "../components/Icon.astro";
+/* Not-found page: the signal flatlines. */
+import Base from '../layouts/Base.astro';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import Icon from '../components/Icon.astro';
+import { pageTitle } from '../lib/site';
+import { flatline } from '../lib/signal';
 
-import '../styles/projects.css';
+const trace = flatline({ width: 1200, height: 120 });
 ---
 
-<BaseLayout
-  title="Page Not Found | Ioannis E. Kosmadakis"
-  description="The page you are looking for does not exist. Head back to the homepage or browse the projects of Ioannis E. Kosmadakis."
-  noindex={true}
+<Base
+  title={pageTitle('Page not found')}
+  description="The page you are looking for does not exist. Head back to the profile or browse the projects of Ioannis E. Kosmadakis."
+  noindex
+  fonts={[
+    { cssVariable: '--font-geist', preload: true },
+    { cssVariable: '--font-geist-mono' },
+  ]}
 >
-  <div class="container">
-    <div class="projects-container">
-      <div class="projects-header">
-        <h1>404 &mdash; Page Not Found</h1>
-        <p>The page you are looking for does not exist or has been moved. Use the links below to get back on track.</p>
-      </div>
+  <Header />
 
-      <nav class="back-home" aria-label="Site">
-        <a href="/projects/" class="back-link">
-          <Icon name="folder" />
-          My Projects
-        </a>
-        <a href="/" class="back-link">
-          <Icon name="arrow-left" />
-          Back to Home
-        </a>
-      </nav>
+  <main id="main" class="wrap sig-404">
+    <p class="sig-label">Error 404</p>
+    <h1 class="sig-404__title">Signal lost.</h1>
+    <p class="sig-404__lead">The page you are looking for does not exist or has been moved.</p>
+    <figure class="sig-scope" aria-hidden="true">
+      <div class="sig-scope__screen">
+        <svg class="sig-scope__svg" viewBox="0 0 1200 120">
+          <path class="sig-scope__trace" d={trace} pathLength="1" />
+        </svg>
+      </div>
+    </figure>
+    <div class="sig-actions">
+      <a class="sig-btn sig-btn--primary" href="/">Back to profile<Icon name="arrow-right" /></a>
+      <a class="sig-btn" href="/projects/">Browse projects<Icon name="arrow-right" /></a>
     </div>
-  </div>
-</BaseLayout>
+  </main>
+
+  <Footer />
+</Base>

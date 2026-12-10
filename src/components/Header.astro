@@ -1,0 +1,39 @@
+---
+import Icon from './Icon.astro';
+import ThemeToggle from './ThemeToggle.astro';
+import { profile } from '../lib/site';
+
+interface Props {
+  /** Show the "save as PDF" control (pages with a print layout). */
+  printable?: boolean;
+}
+
+const { printable = false } = Astro.props;
+---
+
+<header class="sig-header">
+  <div class="wrap sig-header__inner">
+    <a class="sig-brand" href="/">
+      <span class="sig-brand__mark" aria-hidden="true">{profile.initials}</span>
+      <span class="sig-brand__name">{profile.name}</span>
+    </a>
+    <nav class="sig-nav" aria-label="Primary">
+      <ul role="list">
+        <li><a href="/#profile">Profile</a></li>
+        <li><a href="/#work">Work</a></li>
+        <li><a href="/#record">Record</a></li>
+        <li><a href="/#contact">Contact</a></li>
+      </ul>
+    </nav>
+    <div class="sig-tools">
+      {printable && (
+        <button type="button" class="sig-tool" data-action="print" aria-label="Save this profile as a PDF">
+          <Icon name="printer" />
+          <span class="sig-tool__label" aria-hidden="true">PDF</span>
+        </button>
+      )}
+      <ThemeToggle class="sig-tool" />
+    </div>
+  </div>
+  <div class="sig-ruler" aria-hidden="true"></div>
+</header>
