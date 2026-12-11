@@ -64,6 +64,7 @@ deliberately has no `script-src`, so it cannot block the scripts Cloudflare inje
 ```
 iekosmadakis.com/
 ├── public/
+│   ├── apple-touch-icon.png
 │   ├── favicon.ico
 │   ├── favicon.svg
 │   ├── robots.txt
