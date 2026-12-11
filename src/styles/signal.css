@@ -903,11 +903,13 @@ body {
   letter-spacing: -0.012em;
 }
 
+/* "pretty" keeps a lone short word (like "tools") off the last line of a detail. */
 .sig-record__detail {
   margin-top: 0.25rem;
   color: var(--ink-2);
   font-size: 0.875rem;
   line-height: 1.4;
+  text-wrap: pretty;
 }
 
 /* ---------- Contact ---------- */
