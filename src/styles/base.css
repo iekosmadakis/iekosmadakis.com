@@ -30,10 +30,8 @@ body {
 h1,
 h2,
 h3,
-h4,
 p,
 figure,
-blockquote,
 dl,
 dd,
 ul,
@@ -41,15 +39,16 @@ ol {
   margin: 0;
 }
 
-ul[role='list'],
-ol[role='list'] {
+/* :where() keeps this at element specificity, so a component class (such as the
+   Record timeline's padding) can override it. */
+ul:where([role='list']),
+ol:where([role='list']) {
   list-style: none;
   padding: 0;
 }
 
 img,
-svg,
-video {
+svg {
   display: block;
   max-width: 100%;
 }
@@ -79,10 +78,6 @@ h3 {
 
 p {
   text-wrap: pretty;
-}
-
-table {
-  border-collapse: collapse;
 }
 
 .icon {
