@@ -336,6 +336,11 @@ body {
   transform: translateX(2px);
 }
 
+/* A back link's arrow leads the label and nudges the other way. */
+.sig-btn--back:hover .icon {
+  transform: translateX(-2px);
+}
+
 /* Portrait in a print-style frame with crop marks. */
 .sig-portrait {
   justify-self: end;
@@ -1120,10 +1125,6 @@ body {
 
 .sig-page__back {
   margin-top: clamp(2.5rem, 5vw, 3.5rem);
-}
-
-.sig-page__back .sig-btn:hover .icon {
-  transform: translateX(-2px);
 }
 
 /* ---------- 404 ---------- */
