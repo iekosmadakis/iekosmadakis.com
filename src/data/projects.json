@@ -2,13 +2,13 @@
   "categories": ["ServiceNow", "Security", "Web apps"],
   "projects": [
     {
-      "slug": "glideaware-studio",
-      "name": "GlideAware Studio™",
-      "tagline": "Productivity Suite for ServiceNow",
-      "description": "A privacy-first web tool for ServiceNow developers and consultants to analyze, refine, and debug scripts, all offline. It pairs script analysis with Kanban-style task tracking, rich text documentation, and freeform sketching.",
-      "category": "ServiceNow",
-      "tags": ["Developer tools", "Privacy-first", "Offline"],
-      "url": "https://glideaware.iekosmadakis.com/",
+      "slug": "exploitsignal",
+      "name": "ExploitSignal™",
+      "tagline": "Vulnerability Intelligence Platform",
+      "description": "An aggregator of 22 public CVE, exploit, and threat feeds that scores every vulnerability into a single record, so a team can see what to fix first and exactly why. Ships with triage workflows, a scoped REST API, and an ordered change feed for downstream tooling.",
+      "category": "Security",
+      "tags": ["22 threat feeds", "Triage workflows", "REST API"],
+      "url": "https://exploitsignal.org/",
       "github": null,
       "featured": true
     },
@@ -24,13 +24,13 @@
       "featured": true
     },
     {
-      "slug": "exploitsignal",
-      "name": "ExploitSignal™",
-      "tagline": "Vulnerability Intelligence Platform",
-      "description": "An aggregator of 22 public CVE, exploit, and threat feeds that scores every vulnerability into a single record, so a team can see what to fix first and exactly why. Ships with triage workflows, a scoped REST API, and an ordered change feed for downstream tooling.",
-      "category": "Security",
-      "tags": ["22 threat feeds", "Triage workflows", "REST API"],
-      "url": "https://exploitsignal.org/",
+      "slug": "glideaware-studio",
+      "name": "GlideAware Studio™",
+      "tagline": "Productivity Suite for ServiceNow",
+      "description": "A privacy-first web tool for ServiceNow developers and consultants to analyze, refine, and debug scripts, all offline. It pairs script analysis with Kanban-style task tracking, rich text documentation, and freeform sketching.",
+      "category": "ServiceNow",
+      "tags": ["Developer tools", "Privacy-first", "Offline"],
+      "url": "https://glideaware.iekosmadakis.com/",
       "github": null,
       "featured": true
     },
