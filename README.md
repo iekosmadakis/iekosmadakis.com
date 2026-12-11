@@ -65,6 +65,7 @@ deliberately has no `script-src`, so it cannot block the scripts Cloudflare inje
 iekosmadakis.com/
 ├── public/
 │   ├── favicon.ico
+│   ├── favicon.svg
 │   ├── robots.txt
 │   └── sitemap.xml
 ├── src/

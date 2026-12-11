@@ -20,7 +20,7 @@
       ]
     },
     {
-      "source": "/favicon.ico",
+      "source": "/favicon.(ico|svg)",
       "headers": [{ "key": "Cache-Control", "value": "public, max-age=604800" }]
     }
   ]

@@ -371,9 +371,12 @@ body {
   background: var(--surface-2);
 }
 
+/* Where the portrait column is too narrow for the name beside "Fig. 1", the whole
+   name moves to the next line instead of breaking. */
 .sig-portrait figcaption {
   display: flex;
-  gap: 0.75rem;
+  flex-wrap: wrap;
+  gap: 0 0.75rem;
   margin-top: 0.4rem;
   padding-inline: 0.875rem;
   color: var(--ink-3);
@@ -977,10 +980,10 @@ body {
   border-top: 1px solid var(--line-2);
 }
 
+/* Equal side columns keep the copyright in the exact centre; Back to top sits right. */
 .sig-footer__inner {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: space-between;
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
   align-items: center;
   gap: 0.5rem 2rem;
   padding-block: 1.5rem;
@@ -988,7 +991,14 @@ body {
   font-size: 0.75rem;
 }
 
+.sig-footer__copy {
+  grid-column: 2;
+  text-align: center;
+}
+
 .sig-footer__top {
+  grid-column: 3;
+  justify-self: end;
   display: inline-flex;
   align-items: center;
   gap: 0.4rem;
@@ -1304,6 +1314,17 @@ body {
   .sig-tool__label {
     display: none;
   }
+
+  /* Too narrow for one row: stack the two, both centred. */
+  .sig-footer__inner {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .sig-footer__copy,
+  .sig-footer__top {
+    grid-column: 1;
+    justify-self: center;
+  }
 }
 
 /* ---------- Print: the home page becomes a one-page profile ---------- */
@@ -1334,7 +1355,6 @@ body {
   .sig-status,
   .sig-head__link,
   .sig-footer__top,
-  .sig-footer__colophon,
   .sig-filters,
   .sig-card__scope,
   .sig-page__back {

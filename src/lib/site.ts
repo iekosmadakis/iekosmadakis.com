@@ -36,5 +36,6 @@ export const displayUrl = (url: string) =>
 export const pageTitle = (section?: string) =>
   section ? `${section} | ${profile.name}` : `${profile.name} | ServiceNow Consultant & R&D Engineer`;
 
+// Kept under ~920px at 14px Arial so Google's desktop snippet shows it whole.
 export const homeDescription =
-  'Ioannis E. Kosmadakis: Senior ServiceNow Technical Consultant (SPM, ITSM, SecOps) and R&D engineer focused on workflow automation, applied AI and reliable systems.';
+  'Ioannis E. Kosmadakis: Senior ServiceNow Technical Consultant (SPM, ITSM, SecOps) and R&D engineer in workflow automation and applied AI.';

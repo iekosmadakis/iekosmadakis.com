@@ -11,6 +11,7 @@ interface Props {
   description: string;
   /** Fonts this page uses; only these get @font-face rules (and preload links when asked). */
   fonts?: Array<{ cssVariable: CssVariable; preload?: FontPreloadFilter }>;
+  /** The home page: adds the site, profile-page and person structured data. */
   isPerson?: boolean;
   noindex?: boolean;
 }
@@ -30,6 +31,7 @@ const {
 // setting, and the two scripts below repoint them when a theme is picked with the toggle.
 const themeColor = { light: '#f3f3ee', dark: '#0a0d0d' };
 
+const siteURL = new URL('/', Astro.site).href;
 const canonicalURL = new URL(Astro.url.pathname, Astro.site);
 // Social previews get a JPEG copy: LinkedIn's crawler does not reliably render WebP.
 const ogImage = await getImage({ src: profileImage, format: 'jpg' });
@@ -54,6 +56,7 @@ const ogImageAlt = `Profile photo of ${profile.name}`;
     <meta property="og:description" content={description} />
     {!noindex && <meta property="og:url" content={canonicalURL} />}
     <meta property="og:type" content="website" />
+    <meta property="og:site_name" content={profile.name} />
     <meta property="og:image" content={ogImageURL} />
     <meta property="og:image:type" content="image/jpeg" />
     <meta property="og:image:width" content={ogImage.attributes.width} />
@@ -68,7 +71,10 @@ const ogImageAlt = `Profile photo of ${profile.name}`;
 
     {/* Canonical URL (omitted on noindex pages such as the 404, whose own URL is not a real page) */}
     {!noindex && <link rel="canonical" href={canonicalURL} />}
-    <link rel="icon" href="/favicon.ico" />
+    {/* Browsers that render SVG icons take the SVG; the rest take the ICO (16, 32 and 48px).
+        A pixel size on the ICO, rather than none, keeps Chrome on the SVG. */}
+    <link rel="icon" href="/favicon.ico" sizes="32x32" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
 
     {/* Runs before first paint so a saved theme never flashes the other one; the browser UI
         (theme-color) follows it too. */}
@@ -85,17 +91,33 @@ const ogImageAlt = `Profile photo of ${profile.name}`;
 
     {fonts.map((font) => <Font cssVariable={font.cssVariable} preload={font.preload ?? false} />)}
 
+    {/* WebSite names the site in Google results; ProfilePage says this page is about the
+        Person. Every value here is also visible on the page. */}
     {isPerson && (
       <script
         type="application/ld+json"
         set:html={JSON.stringify({
           '@context': 'https://schema.org',
-          '@type': 'Person',
-          name: profile.name,
-          jobTitle: profile.jobTitle,
-          url: 'https://iekosmadakis.com',
-          image: ogImageURL.href,
-          sameAs: [profile.links.linkedin, profile.links.github],
+          '@graph': [
+            { '@type': 'WebSite', '@id': `${siteURL}#website`, url: siteURL, name: profile.name },
+            {
+              '@type': 'ProfilePage',
+              url: canonicalURL.href,
+              isPartOf: { '@id': `${siteURL}#website` },
+              mainEntity: { '@id': `${siteURL}#person` },
+            },
+            {
+              '@type': 'Person',
+              '@id': `${siteURL}#person`,
+              name: profile.name,
+              url: siteURL,
+              image: ogImageURL.href,
+              jobTitle: [profile.title, profile.secondaryTitle],
+              worksFor: { '@type': 'Organization', name: profile.company.shortName },
+              knowsAbout: [profile.platform.name, ...profile.platform.modules, ...profile.focus, ...profile.interests],
+              sameAs: [profile.links.linkedin, profile.links.github],
+            },
+          ],
         })}
       />
     )}
