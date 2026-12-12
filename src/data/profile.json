@@ -4,8 +4,8 @@
   "title": "Senior ServiceNow Technical Consultant",
   "secondaryTitle": "R&D Engineer",
   "company": {
-    "name": "IEK Technology & Consulting L.P.",
-    "shortName": "IEK Technology & Consulting"
+    "name": "IEK Technology Consulting L.P.",
+    "shortName": "IEK Technology Consulting"
   },
   "intro": "I’m Ioannis, a Senior Technical Consultant and ServiceNow Developer specializing in SPM, ITSM, and SecOps. I design and build enterprise solutions that combine ServiceNow’s out-of-the-box capabilities with targeted custom development, focusing on workflow automation, scalability, and long-term maintainability.",
   "research": "Beyond enterprise platforms, my interests include vulnerability management, LLMs, parameter-efficient and task-specialized models, computer vision, and AI-driven decision-support systems. I’m particularly interested in turning research concepts into practical, reliable systems that work beyond controlled environments.",
@@ -33,7 +33,7 @@
   "highlights": [
     {
       "year": "2026",
-      "title": "Founded IEK Technology & Consulting",
+      "title": "Founded IEK Technology Consulting",
       "detail": "Freelance ServiceNow, security & enterprise tools"
     },
     {
