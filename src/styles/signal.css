@@ -66,7 +66,6 @@ body {
 .sig-card__category,
 .sig-card__readout,
 .sig-tags li,
-.sig-record__year,
 .sig-io__port,
 .sig-footer__inner,
 .sig-label,
@@ -280,13 +279,23 @@ body {
   font-weight: 400;
 }
 
+/* Two tones, as on the LinkedIn covers: the areas dim, "Enterprise Tools" bright. */
 .sig-hero__lead {
   max-width: 34ch;
   margin-top: 0.75rem;
-  color: var(--ink-2);
+  color: var(--ink);
   font-size: clamp(1.25rem, 1rem + 1.1vw, 1.75rem);
-  line-height: 1.35;
-  letter-spacing: -0.02em;
+  font-weight: 500;
+  line-height: 1.3;
+  letter-spacing: -0.025em;
+}
+
+.sig-hero__lead > span {
+  display: block;
+}
+
+.sig-hero__lead-dim {
+  color: var(--ink-2);
 }
 
 .sig-actions {
@@ -393,13 +402,15 @@ body {
   margin-top: clamp(2.5rem, 6vw, 4.5rem);
 }
 
+/* The last layer is a faint teal bloom behind the clean signal, seen only on the dark screen. */
 .sig-scope__screen {
   padding-block: clamp(0.75rem, 2vw, 1.5rem);
   border-block: 1px solid var(--line-2);
   background:
     linear-gradient(var(--grid-strong) 0 0) 0 50% / 100% 1px no-repeat,
     linear-gradient(to right, var(--grid) 1px, transparent 1px) 0 0 / calc(100% / 12) 100%,
-    linear-gradient(to bottom, var(--grid) 1px, transparent 1px) 0 0 / 100% 25%;
+    linear-gradient(to bottom, var(--grid) 1px, transparent 1px) 0 0 / 100% 25%,
+    radial-gradient(50% 85% at 74% 50%, light-dark(rgb(10 106 98 / 0), rgb(75 211 195 / 0.09)), transparent);
 }
 
 .sig-scope__svg {
@@ -414,7 +425,7 @@ body {
 
 .sig-scope__trace {
   fill: none;
-  stroke: var(--accent);
+  stroke: var(--trace, var(--accent));
   stroke-width: 2.25;
   stroke-linecap: round;
   stroke-linejoin: round;
@@ -425,6 +436,30 @@ body {
 
 .sig-scope__svg--narrow .sig-scope__trace {
   stroke-width: 3.25;
+}
+
+/* The home trace fades from grey noise into the teal signal. On the dark screen
+   an SVG filter makes it glow in its own colours instead of one flat teal. */
+.sig-scope__stop-in {
+  stop-color: var(--ink-3);
+}
+
+.sig-scope__stop-out {
+  stop-color: var(--accent);
+}
+
+.sig-scope__svg--grad .sig-scope__trace {
+  filter: none;
+}
+
+:root[data-theme='dark'] .sig-scope__svg--grad .sig-scope__trace {
+  filter: var(--trace-glow);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme='light']) .sig-scope__svg--grad .sig-scope__trace {
+    filter: var(--trace-glow);
+  }
 }
 
 .sig-scope__probe {
@@ -509,9 +544,21 @@ body {
   margin-bottom: clamp(1.75rem, 4vw, 3rem);
 }
 
+main {
+  counter-reset: sig-section;
+}
+
+.sig-section {
+  counter-increment: sig-section;
+}
+
 .sig-head__index {
   color: var(--accent);
   font-size: 0.8125rem;
+}
+
+.sig-head__index::before {
+  content: counter(sig-section, decimal-leading-zero);
 }
 
 .sig-head__title {
@@ -628,6 +675,100 @@ body {
   font-size: 0.6875rem;
 }
 
+/* ---------- Services: one channel per area ---------- */
+.sig-services__intro {
+  display: grid;
+  gap: 1rem;
+  max-width: 62ch;
+  margin-bottom: clamp(1.75rem, 3.5vw, 2.75rem);
+  color: var(--ink-2);
+}
+
+.sig-services {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(1rem, 2vw, 1.5rem);
+}
+
+.sig-service {
+  display: flex;
+  flex-direction: column;
+  padding: 0 1.25rem 1.25rem;
+  border: 1px solid var(--line-2);
+  border-radius: var(--radius);
+  background: var(--surface);
+}
+
+/* A strip of scope screen: the channel and its waveform. */
+.sig-service__head {
+  display: flex;
+  align-items: center;
+  gap: 0.9rem;
+  margin: 0 -1.25rem 1.15rem;
+  padding: 0.65rem 1.25rem;
+  border-bottom: 1px solid var(--line-2);
+  background:
+    linear-gradient(to right, var(--grid) 1px, transparent 1px) 0 0 / 10% 100%,
+    var(--surface-2);
+}
+
+.sig-service__ch {
+  color: var(--accent);
+  font-family: var(--mono);
+  font-size: 0.6875rem;
+  letter-spacing: 0.06em;
+}
+
+.sig-service__wave {
+  flex: 1;
+  height: 1.5rem;
+  overflow: visible;
+}
+
+.sig-service__wave path {
+  fill: none;
+  stroke: var(--accent);
+  stroke-width: 1.5;
+  stroke-linejoin: round;
+  vector-effect: non-scaling-stroke;
+  filter: drop-shadow(0 0 3px var(--glow));
+}
+
+.sig-service__title {
+  font-size: 1.3125rem;
+  font-weight: 600;
+  line-height: 1.2;
+  letter-spacing: -0.025em;
+}
+
+.sig-service__summary {
+  margin-top: 0.2rem;
+  color: var(--accent);
+  font-size: 0.9375rem;
+  font-weight: 500;
+}
+
+.sig-service__detail {
+  margin-top: 0.8rem;
+  color: var(--ink-2);
+  font-size: 0.9375rem;
+  line-height: 1.55;
+}
+
+.sig-service__proof {
+  margin-top: auto;
+  padding-top: 1.1rem;
+  color: var(--ink-3);
+  font-family: var(--mono);
+  font-size: 0.6875rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.sig-service .sig-tags {
+  margin-top: 0.5rem;
+}
+
 /* ---------- Project cards ---------- */
 /* Three columns on wide screens, one column below 900px. Each card then
    picks its own layout from the width it actually gets (container query). */
@@ -635,6 +776,11 @@ body {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: clamp(1rem, 2vw, 1.5rem);
+}
+
+/* Four featured projects sit two by two, which gives each card room to lay its scope beside the text. */
+.sig-cards--featured {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
 }
 
 .sig-cards > li {
@@ -850,65 +996,273 @@ body {
   }
 }
 
-/* ---------- Record: a time axis ---------- */
-/* One equal column per milestone, however many there are. */
-.sig-record {
-  position: relative;
+/* ---------- Record: the career trace and the ledger ---------- */
+/* A logic-analyzer screen: one channel per track, a role is a "high" segment
+   over the channel's baseline, and the orange cursor marks now. */
+.sig-trace {
+  margin-bottom: clamp(2rem, 4vw, 3rem);
+}
+
+.sig-trace__screen {
+  --lane: 3rem;
+  --axis: 1.75rem;
   display: grid;
-  grid-auto-flow: column;
-  grid-auto-columns: minmax(0, 1fr);
-  gap: 0 1.25rem;
+  grid-template-columns: auto minmax(0, 1fr);
+  column-gap: clamp(0.75rem, 2vw, 1.5rem);
+  padding: 1.75rem 0 0.5rem;
+  border-block: 1px solid var(--line-2);
 }
 
-.sig-record::before {
-  content: '';
-  position: absolute;
-  top: calc(2.375rem - 0.5px);
-  left: 0;
-  right: 0;
-  height: 1px;
-  background: var(--line-2);
+.sig-trace__chs,
+.sig-trace__plot {
+  display: grid;
+  grid-template-rows: repeat(4, var(--lane)) var(--axis);
 }
 
-.sig-record__item {
-  position: relative;
+.sig-trace__ch {
   display: flex;
   flex-direction: column;
+  justify-content: center;
+  padding-bottom: 0.55rem;
+  color: var(--ink-2);
+  font-family: var(--mono);
+  font-size: 0.6875rem;
+  line-height: 1.25;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
 }
 
-.sig-record__year {
-  height: 1.5rem;
+.sig-trace__ch span {
+  color: var(--accent);
+}
+
+/* Year lines across the lanes, one per column of the axis. */
+.sig-trace__plot {
+  position: relative;
+  background: linear-gradient(to right, var(--grid-strong) 1px, transparent 1px) 0 0 / calc(100% / var(--years)) 100%;
+}
+
+.sig-trace__lane {
+  position: relative;
+  margin-bottom: 0.55rem;
+  border-bottom: 1px solid var(--line-2);
+}
+
+.sig-trace__seg {
+  position: absolute;
+  top: 0.3rem;
+  bottom: -1px;
+  left: var(--x);
+  width: var(--w);
+  display: flex;
+  align-items: center;
+  padding-inline: calc(var(--pad, 0%) + 0.5rem) 0.5rem;
+  border: 1.5px solid var(--accent);
+  border-bottom: 0;
+  z-index: 1;
+  background: color-mix(in oklab, var(--accent) 12%, var(--bg));
+  box-shadow: 0 -3px 12px -6px var(--glow);
+  container-type: inline-size;
+}
+
+/* A current role has no falling edge yet: it runs into the cursor, which probes it. */
+.sig-trace__seg.is-open {
+  z-index: 0;
+  border-right: 0;
+}
+
+.sig-trace__seg.is-open::after {
+  content: '';
+  position: absolute;
+  top: calc(-0.25rem - 0.75px);
+  right: -0.25rem;
+  width: 0.5rem;
+  height: 0.5rem;
+  border-radius: 50%;
+  background: var(--signal);
+  box-shadow: 0 0 0 3px color-mix(in oklab, var(--signal) 22%, transparent);
+}
+
+.sig-trace__seg--pulse {
+  min-width: 3px;
+  padding: 0;
+}
+
+.sig-trace__label {
+  min-width: 0;
+  max-height: 2.3em;
+  overflow: hidden;
+  font-size: 0.6875rem;
+  font-weight: 600;
+  line-height: 1.15;
+}
+
+@container (max-width: 2rem) {
+  .sig-trace__seg[data-fit='2'] .sig-trace__label {
+    visibility: hidden;
+  }
+}
+
+@container (max-width: 3rem) {
+  .sig-trace__seg[data-fit='3'] .sig-trace__label {
+    visibility: hidden;
+  }
+}
+
+@container (max-width: 4rem) {
+  .sig-trace__seg[data-fit='4'] .sig-trace__label {
+    visibility: hidden;
+  }
+}
+
+@container (max-width: 5rem) {
+  .sig-trace__seg[data-fit='5'] .sig-trace__label {
+    visibility: hidden;
+  }
+}
+
+@container (max-width: 6rem) {
+  .sig-trace__seg[data-fit='6'] .sig-trace__label {
+    visibility: hidden;
+  }
+}
+
+@container (max-width: 7rem) {
+  .sig-trace__seg[data-fit='7'] .sig-trace__label {
+    visibility: hidden;
+  }
+}
+
+
+.sig-trace__note {
+  position: absolute;
+  left: calc(var(--x) + 0.5rem);
+  bottom: 0.35rem;
+  color: var(--ink-3);
+  font-family: var(--mono);
+  font-size: 0.6875rem;
+  letter-spacing: 0.04em;
+  white-space: nowrap;
+}
+
+.sig-trace__years {
+  display: grid;
+  grid-template-columns: repeat(var(--years), minmax(0, 1fr));
+  align-items: center;
+  color: var(--ink-3);
+  font-family: var(--mono);
+  font-size: 0.6875rem;
+  letter-spacing: 0.04em;
+}
+
+.sig-trace__years span {
+  padding-left: 0.35rem;
+}
+
+.sig-trace__now {
+  position: absolute;
+  top: -1.25rem;
+  bottom: var(--axis);
+  left: var(--now);
+  border-left: 1.5px dashed var(--signal);
+}
+
+.sig-trace__now span {
+  position: absolute;
+  top: 0;
+  right: 0.4rem;
+  color: var(--signal);
+  font-family: var(--mono);
+  font-size: 0.625rem;
+  line-height: 1;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.sig-trace__caption {
+  margin-top: 0.75rem;
+  color: var(--ink-3);
+  font-size: 0.75rem;
+  letter-spacing: 0.02em;
+}
+
+.sig-trace__caption span {
+  margin-right: 0.5rem;
+  color: var(--ink-2);
+  font-family: var(--mono);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+/* The ledger: the same record as text, in three columns. */
+.sig-ledger {
+  display: grid;
+  grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr) minmax(0, 1.15fr);
+  gap: clamp(1.5rem, 3vw, 2.5rem);
+  align-items: start;
+}
+
+.sig-ledger__title {
+  padding-bottom: 0.6rem;
+  border-bottom: 1px solid var(--line-2);
+  color: var(--ink-3);
+  font-family: var(--mono);
+  font-size: 0.75rem;
+  font-weight: 400;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.sig-ledger__item {
+  display: grid;
+  grid-template-columns: 4.25rem minmax(0, 1fr);
+  column-gap: 0.75rem;
+  padding-block: 0.75rem;
+  border-bottom: 1px solid var(--line);
+}
+
+.sig-ledger__when {
+  padding-top: 0.15rem;
+  white-space: nowrap;
+  color: var(--ink-3);
+  font-family: var(--mono);
+  font-size: 0.75rem;
+  letter-spacing: 0.04em;
+}
+
+.is-current .sig-ledger__when {
+  color: var(--accent);
+}
+
+.sig-ledger__what,
+.sig-ledger__detail {
+  display: block;
+}
+
+.sig-ledger__what {
+  font-size: 0.9375rem;
+  line-height: 1.35;
+  text-wrap: pretty;
+}
+
+.sig-ledger__what b {
+  font-weight: 600;
+}
+
+.sig-ledger__what span {
+  color: var(--ink-2);
+}
+
+.sig-ledger__what span::before {
+  content: '· ';
+}
+
+/* "pretty" keeps a lone short word off the last line of a detail. */
+.sig-ledger__detail {
+  margin-top: 0.2rem;
   color: var(--ink-2);
   font-size: 0.8125rem;
-}
-
-.sig-record__tick {
-  width: 0.75rem;
-  height: 0.75rem;
-  margin: 0.5rem 0 1rem;
-  border: 1.5px solid var(--accent);
-  border-radius: 50%;
-  background: var(--bg);
-}
-
-.is-latest .sig-record__tick {
-  background: var(--accent);
-  box-shadow: 0 0 0 4px color-mix(in oklab, var(--accent) 18%, transparent);
-}
-
-.sig-record__title {
-  font-size: 1rem;
-  font-weight: 600;
-  line-height: 1.3;
-  letter-spacing: -0.012em;
-}
-
-/* "pretty" keeps a lone short word (like "tools") off the last line of a detail. */
-.sig-record__detail {
-  margin-top: 0.25rem;
-  color: var(--ink-2);
-  font-size: 0.875rem;
-  line-height: 1.4;
+  line-height: 1.45;
   text-wrap: pretty;
 }
 
@@ -925,6 +1279,10 @@ body {
   font-weight: 500;
   line-height: 1.3;
   letter-spacing: -0.025em;
+}
+
+.sig-spec--company {
+  margin-top: clamp(1.5rem, 3vw, 2.25rem);
 }
 
 .sig-io {
@@ -1197,52 +1555,15 @@ body {
     grid-template-columns: minmax(0, 1fr);
   }
 
-  /* Each milestone needs about 110px of axis; below this width the axis
-     becomes a vertical list, newest first. */
-  .sig-record {
-    display: flex;
-    flex-direction: column-reverse;
-    gap: 0;
-    padding-left: 1.75rem;
-  }
-
-  .sig-record::before {
-    top: 0.75rem;
-    bottom: 0.75rem;
-    left: calc(0.375rem - 0.5px);
-    right: auto;
-    width: 1px;
-    height: auto;
-  }
-
-  .sig-record__item {
-    display: grid;
-    grid-template-columns: 4.25rem minmax(0, 1fr);
-    column-gap: 1rem;
-    padding-block: 0.6rem;
-  }
-
-  .sig-record__tick {
-    position: absolute;
-    top: 0.85rem;
-    left: -1.75rem;
-    margin: 0;
-  }
-
-  .sig-record__year {
-    grid-row: span 2;
-    height: auto;
-    padding-top: 0.1rem;
-  }
-
-  .sig-record__title,
-  .sig-record__detail {
-    grid-column: 2;
+  /* The ledger's three columns stack, Experience first. */
+  .sig-ledger {
+    grid-template-columns: minmax(0, 1fr);
   }
 }
 
 @media screen and (max-width: 900px) {
-  .sig-cards {
+  .sig-cards,
+  .sig-services {
     grid-template-columns: minmax(0, 1fr);
   }
 }
@@ -1304,6 +1625,18 @@ body {
     display: none;
   }
 
+  .sig-trace__screen {
+    --lane: 2.5rem;
+  }
+
+  .sig-trace__ch {
+    font-size: 0.625rem;
+  }
+
+  .sig-trace__years span:nth-child(even) {
+    visibility: hidden;
+  }
+
   .sig-io a {
     grid-template-columns: minmax(0, 1fr) auto;
     row-gap: 0.15rem;
@@ -1353,6 +1686,8 @@ body {
 
   .sig-header,
   .sig-scope,
+  .sig-trace,
+  #services,
   .sig-actions,
   .sig-status,
   .sig-head__link,
@@ -1405,6 +1740,10 @@ body {
     font-size: 11pt;
   }
 
+  .sig-hero__lead > span {
+    display: inline;
+  }
+
   .sig-portrait__frame {
     padding: 0;
     background: none;
@@ -1415,11 +1754,11 @@ body {
   }
 
   .sig-section {
-    padding-top: 4mm;
+    padding-top: 3mm;
   }
 
   .sig-head {
-    margin-bottom: 3mm;
+    margin-bottom: 2.5mm;
   }
 
   .sig-head__title {
@@ -1438,7 +1777,8 @@ body {
   /* On paper the hero already states the role and the prose the approach,
      so the table keeps only the rows that add something. */
   .sig-spec__caption,
-  .sig-spec [data-print='omit'] {
+  .sig-spec [data-print='omit'],
+  .sig-spec[data-print='omit'] {
     display: none;
   }
 
@@ -1475,7 +1815,7 @@ body {
 
   .sig-prose__lead,
   .sig-contact__lead {
-    font-size: 10pt;
+    font-size: 9.5pt;
   }
 
   .sig-spec dl > div {
@@ -1490,6 +1830,10 @@ body {
   .sig-cards {
     grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: 4mm;
+  }
+
+  .sig-cards--featured {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
   }
 
   .sig-card {
@@ -1536,21 +1880,68 @@ body {
     text-decoration: none;
   }
 
-  /* Only the space below the tick shrinks, so the axis line stays centred on it. */
-  .sig-record__tick {
-    margin-bottom: 2mm;
+  /* Four to a row: addresses get smaller and may break, so none is clipped. */
+  .sig-cards--featured .sig-card__link {
+    font-size: 6.5pt;
+    overflow-wrap: anywhere;
   }
 
-  .sig-record__title {
-    font-size: 8.5pt;
+  /* One address per project on paper: the first store stands for the others. */
+  .sig-cards--featured .sig-card__link + .sig-card__link {
+    display: none;
   }
 
-  .sig-record__detail {
+  .sig-ledger {
+    grid-template-columns: minmax(0, 1.1fr) minmax(0, 1.05fr) minmax(0, 1fr);
+    gap: 5mm;
+  }
+
+  .sig-ledger__title {
+    padding-bottom: 1mm;
+    font-size: 7pt;
+  }
+
+  .sig-ledger__item {
+    grid-template-columns: 13mm minmax(0, 1fr);
+    column-gap: 2mm;
+    padding-block: 1mm;
+  }
+
+  .sig-ledger__when {
+    padding-top: 0.2mm;
+    font-size: 7pt;
+  }
+
+  .sig-ledger__what {
+    font-size: 7.5pt;
+    line-height: 1.3;
+  }
+
+  /* On paper a role and a credential stand on their titles; a placement
+     ("2nd place") runs on after its award. */
+  .sig-ledger__detail {
+    display: none;
+  }
+
+  .sig-ledger__group--inline :is(.sig-ledger__what, .sig-ledger__detail) {
+    display: inline;
     font-size: 7.5pt;
   }
 
+  .sig-ledger__group--inline .sig-ledger__detail::before {
+    content: ', ';
+  }
+
+  .sig-spec--company {
+    margin-top: 2.5mm;
+  }
+
+  .sig-spec--company dl > [data-print='omit'] + div {
+    border-top: 1px solid var(--line);
+  }
+
   .sig-io a {
-    padding: 2mm 0;
+    padding: 1.1mm 0;
   }
 
   .sig-io__addr {
@@ -1566,7 +1957,7 @@ body {
   }
 
   .sig-section,
-  .sig-record,
+  .sig-ledger,
   .sig-spec {
     break-inside: avoid;
   }

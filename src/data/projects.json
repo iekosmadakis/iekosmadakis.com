@@ -13,6 +13,24 @@
       "featured": true
     },
     {
+      "slug": "exploitsignal-extension",
+      "name": "ExploitSignal™ for Chrome & Edge",
+      "tagline": "Browser Extension for CVE Triage",
+      "description": "Finds the CVEs on any page you read and marks each by its risk. Hover one for a card with the 0–100 score and its reasons, KEV listings, public exploits, EPSS and the fix. Follows, private notes and lists stay in your browser, with no account.",
+      "category": "Security",
+      "tags": ["Chrome & Edge", "CVE triage", "No account"],
+      "url": "https://chromewebstore.google.com/detail/exploitsignal/pcdklffomokibbcdjopfkifbajdhelbi",
+      "urlLabel": "Chrome Web Store",
+      "more": [
+        {
+          "label": "Edge Add-ons",
+          "url": "https://microsoftedge.microsoft.com/addons/detail/exploitsignal/bpghblbaekofgnhanfiihjfcmipngoka"
+        }
+      ],
+      "github": null,
+      "featured": true
+    },
+    {
       "slug": "passshare",
       "name": "PassShare",
       "tagline": "Secure Password Sharing",
@@ -59,8 +77,8 @@
     {
       "slug": "iekosmadakis-com",
       "name": "iekosmadakis.com",
-      "tagline": "Personal Website",
-      "description": "The personal website you are on, designed like an engineering datasheet. Built with Astro, it generates its figures at build time, filters projects without JavaScript, offers light and dark themes, and prints as a one-page profile.",
+      "tagline": "Personal & Company Website",
+      "description": "The personal and company website you are on, designed like an engineering datasheet. Built with Astro, it generates its figures at build time, filters projects without JavaScript, offers light and dark themes, and prints as a one-page profile.",
       "category": "Web apps",
       "tags": ["Astro", "Generative SVG", "One-page print"],
       "url": "https://iekosmadakis.com/",

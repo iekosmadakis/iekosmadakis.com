@@ -80,6 +80,31 @@ export function waveform({
   return `M${points.join(' ')}`;
 }
 
+/**
+ * A service's channel glyph in a `0 0 120 24` viewBox: a square wave (workflows that switch
+ * cleanly), a pulse train (events worth an alert) or a sine (a steady build).
+ */
+export function glyph(kind: 'square' | 'pulse' | 'sine'): string {
+  const hi = 5;
+  const lo = 19;
+  if (kind === 'square') {
+    let d = `M0 ${lo}`;
+    for (let x = 10; x < 120; x += 20) d += `H${x}V${hi}H${Math.min(x + 10, 120)}V${lo}`;
+    return `${d}H120`;
+  }
+  if (kind === 'pulse') {
+    let d = `M0 ${lo}`;
+    for (const x of [14, 22, 52, 86, 94, 102]) d += `H${x}V${hi}H${x + 2.5}V${lo}`;
+    return `${d}H120`;
+  }
+  const points: string[] = [];
+  for (let i = 0; i <= 60; i++) {
+    const x = i * 2;
+    points.push(`${x} ${r1(12 - 7 * Math.sin((x / 120) * Math.PI * 2 * 2.5))}`);
+  }
+  return `M${points.join(' ')}`;
+}
+
 /** Frequency ratios that give pleasant, clearly distinct Lissajous figures. */
 const RATIOS: ReadonlyArray<readonly [number, number]> = [
   [3, 2],

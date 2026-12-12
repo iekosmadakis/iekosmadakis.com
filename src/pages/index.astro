@@ -9,20 +9,33 @@ import ProjectCard from '../components/ProjectCard.astro';
 import Icon from '../components/Icon.astro';
 import profileImage from '../assets/profile.webp';
 import {
+  axisYears,
   displayUrl,
   featuredProjects,
-  highlightsChronological,
   homeDescription,
+  nowAt,
   pageTitle,
   profile,
   projects,
+  pulses,
+  pulseWidth,
+  segments,
+  span,
+  tracks,
 } from '../lib/site';
-import { signatures, waveform } from '../lib/signal';
+import { glyph, signatures, waveform } from '../lib/signal';
 
 const wideWave = waveform({ width: 1200, height: 200, samples: 320, cycles: 7 });
 const narrowWave = waveform({ width: 600, height: 240, samples: 200, cycles: 4 });
 const sigs = signatures(projects.map((p) => p.slug));
 const order = (slug: string) => String(projects.findIndex((p) => p.slug === slug) + 1).padStart(2, '0');
+
+// Current roles first (newest first), then past roles by when they ended.
+const experience = [...profile.experience].sort((a, b) => {
+  if ((a.end === null) !== (b.end === null)) return a.end === null ? -1 : 1;
+  return (b.end ?? b.start).localeCompare(a.end ?? a.start) || b.start.localeCompare(a.start);
+});
+const lastPulse = pulses[pulses.length - 1];
 ---
 
 <Base title={pageTitle()} description={homeDescription} isPerson>
@@ -43,9 +56,12 @@ const order = (slug: string) => String(projects.findIndex((p) => p.slug === slug
           <p class="sig-hero__role">
             {profile.title} <span class="sig-amp">&amp;</span> {profile.secondaryTitle}
           </p>
-          <p class="sig-hero__lead">{profile.values}</p>
+          <p class="sig-hero__lead">
+            <span class="sig-hero__lead-dim">{profile.headline.lead} <span class="sig-amp">&amp;</span></span>{' '}
+            <span>{profile.headline.tail}</span>
+          </p>
           <div class="sig-actions">
-            <a class="sig-btn sig-btn--primary" href="#work">Selected work<Icon name="arrow-down" /></a>
+            <a class="sig-btn sig-btn--primary" href="#services">Services<Icon name="arrow-down" /></a>
             <a class="sig-btn" href={profile.links.linkedin} target="_blank" rel="noopener noreferrer">
               Connect on LinkedIn<Icon name="arrow-up-right" />
             </a>
@@ -71,9 +87,20 @@ const order = (slug: string) => String(projects.findIndex((p) => p.slug === slug
         </figure>
       </div>
 
+      {/* The trace runs from grey noise into a teal signal; on the dark screen it glows in its own colours. */}
       <figure class="sig-scope">
         <div class="sig-scope__screen">
-          <svg class="sig-scope__svg sig-scope__svg--wide" viewBox="0 0 1200 200" aria-hidden="true">
+          <svg class="sig-scope__svg sig-scope__svg--wide sig-scope__svg--grad" viewBox="0 0 1200 200" aria-hidden="true" style="--trace: url(#sig-grad-wide); --trace-glow: url(#sig-glow-wide)">
+            <defs>
+              <linearGradient id="sig-grad-wide" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="1200" y2="0">
+                <stop offset="0.26" class="sig-scope__stop-in" />
+                <stop offset="0.7" class="sig-scope__stop-out" />
+              </linearGradient>
+              <filter id="sig-glow-wide" x="-5%" y="-40%" width="110%" height="180%" color-interpolation-filters="sRGB">
+                <feGaussianBlur stdDeviation="5" />
+                <feMerge><feMergeNode /><feMergeNode in="SourceGraphic" /></feMerge>
+              </filter>
+            </defs>
             <path id="wave-wide" class="sig-scope__trace" d={wideWave} pathLength="1" />
             <g class="sig-scope__probe">
               <circle r="11" class="sig-scope__halo" />
@@ -83,7 +110,17 @@ const order = (slug: string) => String(projects.findIndex((p) => p.slug === slug
               </animateMotion>
             </g>
           </svg>
-          <svg class="sig-scope__svg sig-scope__svg--narrow" viewBox="0 0 600 240" aria-hidden="true">
+          <svg class="sig-scope__svg sig-scope__svg--narrow sig-scope__svg--grad" viewBox="0 0 600 240" aria-hidden="true" style="--trace: url(#sig-grad-narrow); --trace-glow: url(#sig-glow-narrow)">
+            <defs>
+              <linearGradient id="sig-grad-narrow" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="600" y2="0">
+                <stop offset="0.26" class="sig-scope__stop-in" />
+                <stop offset="0.7" class="sig-scope__stop-out" />
+              </linearGradient>
+              <filter id="sig-glow-narrow" x="-5%" y="-40%" width="110%" height="180%" color-interpolation-filters="sRGB">
+                <feGaussianBlur stdDeviation="6" />
+                <feMerge><feMergeNode /><feMergeNode in="SourceGraphic" /></feMerge>
+              </filter>
+            </defs>
             <path id="wave-narrow" class="sig-scope__trace" d={narrowWave} pathLength="1" />
             <g class="sig-scope__probe">
               <circle r="16" class="sig-scope__halo" />
@@ -103,7 +140,7 @@ const order = (slug: string) => String(projects.findIndex((p) => p.slug === slug
     </section>
 
     <section id="profile" class="sig-section wrap" aria-labelledby="profile-title">
-      <SectionHead index="01" title="Profile" id="profile-title" />
+      <SectionHead title="Profile" id="profile-title" />
       <div class="sig-profile sig-reveal">
         <div class="sig-prose">
           <p class="sig-prose__lead">{profile.intro}</p>
@@ -129,11 +166,11 @@ const order = (slug: string) => String(projects.findIndex((p) => p.slug === slug
               <dt>Approach</dt>
               <dd>{profile.approach}</dd>
             </div>
-            <div>
+            <div data-print="omit">
               <dt>Focus</dt>
               <dd>{profile.focus.join(' · ')}</dd>
             </div>
-            <div>
+            <div data-print="omit">
               <dt>Interests</dt>
               <dd>{profile.interests.join(' · ')}</dd>
             </div>
@@ -141,16 +178,49 @@ const order = (slug: string) => String(projects.findIndex((p) => p.slug === slug
               <dt>Education</dt>
               <dd>{profile.education}</dd>
             </div>
+            <div>
+              <dt>Languages</dt>
+              <dd>{profile.languages.join(' · ')}</dd>
+            </div>
+            <div>
+              <dt>Based in</dt>
+              <dd>{profile.location}</dd>
+            </div>
           </dl>
         </div>
       </div>
     </section>
 
+    <section id="services" class="sig-section wrap" aria-labelledby="services-title">
+      <SectionHead title="Services" id="services-title" />
+      <div class="sig-services__intro sig-reveal">
+        <p class="sig-prose__lead">{profile.values}</p>
+        <p>{profile.servicesIntro}</p>
+      </div>
+      <ul class="sig-services" role="list">
+        {profile.services.map((s) => (
+          <li class="sig-service sig-reveal">
+            <div class="sig-service__head" aria-hidden="true">
+              <span class="sig-service__ch">{s.channel}</span>
+              <svg class="sig-service__wave" viewBox="0 0 120 24" preserveAspectRatio="none"><path d={glyph(s.wave as 'square' | 'pulse' | 'sine')} /></svg>
+            </div>
+            <h3 class="sig-service__title">{s.title}</h3>
+            <p class="sig-service__summary">{s.summary}</p>
+            <p class="sig-service__detail">{s.detail}</p>
+            <p class="sig-service__proof">{s.proofLabel}</p>
+            <ul class="sig-tags" role="list" aria-label={s.proofLabel}>
+              {s.proof.map((p) => <li>{p}</li>)}
+            </ul>
+          </li>
+        ))}
+      </ul>
+    </section>
+
     <section id="work" class="sig-section wrap" aria-labelledby="work-title">
-      <SectionHead index="02" title="Selected work" id="work-title">
+      <SectionHead title="Selected work" id="work-title">
         <a class="sig-head__link" href="/projects/">All {projects.length} projects<Icon name="arrow-right" /></a>
       </SectionHead>
-      <ul class="sig-cards" role="list">
+      <ul class="sig-cards sig-cards--featured" role="list">
         {featuredProjects.map((project) => (
           <li class="sig-reveal">
             <ProjectCard project={project} signature={sigs.get(project.slug)!} index={order(project.slug)} />
@@ -160,23 +230,111 @@ const order = (slug: string) => String(projects.findIndex((p) => p.slug === slug
     </section>
 
     <section id="record" class="sig-section wrap" aria-labelledby="record-title">
-      <SectionHead index="03" title="Record" id="record-title" />
-      <ol class="sig-record sig-reveal" role="list">
-        {highlightsChronological.map((h, i) => (
-          <li class:list={['sig-record__item', { 'is-latest': i === highlightsChronological.length - 1 }]}>
-            <span class="sig-record__year">{h.year}</span>
-            <span class="sig-record__tick" aria-hidden="true"></span>
-            <span class="sig-record__title">{h.title}</span>
-            {h.detail && <span class="sig-record__detail">{h.detail}</span>}
-          </li>
-        ))}
-      </ol>
+      <SectionHead title="Record" id="record-title" />
+
+      {/* A logic-analyzer view of the career: one channel per track, a role is a "high" segment.
+          It repeats the list below, which is what assistive technology and paper get. */}
+      <figure class="sig-trace sig-reveal">
+        <div class="sig-trace__screen" aria-hidden="true" style={`--years: ${axisYears.length}; --now: ${nowAt}%`}>
+          <div class="sig-trace__chs">
+            {tracks.map((t, i) => <span class="sig-trace__ch"><span>CH{i + 1}</span>{t.label}</span>)}
+            <span class="sig-trace__ch"><span>CH{tracks.length + 1}</span>Research</span>
+            <span class="sig-trace__ch sig-trace__ch--axis"></span>
+          </div>
+          <div class="sig-trace__plot">
+            {tracks.map((t) => (
+              <div class="sig-trace__lane">
+                {segments(t.key).map((s) => (
+                  <span class:list={['sig-trace__seg', { 'is-open': s.open }]} data-fit={s.fit} style={`--x: ${s.x}%; --w: ${s.w}%${s.pad ? `; --pad: ${s.pad}%` : ''}`}>
+                    <span class="sig-trace__label">{s.short}</span>
+                  </span>
+                ))}
+              </div>
+            ))}
+            <div class="sig-trace__lane">
+              {pulses.map((p) => <span class="sig-trace__seg sig-trace__seg--pulse" style={`--x: ${p.x}%; --w: ${pulseWidth}%`}></span>)}
+              <span class="sig-trace__note" style={`--x: ${lastPulse.x + pulseWidth}%`}>{pulses.length} papers</span>
+            </div>
+            <div class="sig-trace__years">
+              {axisYears.map((y) => <span>{y}</span>)}
+            </div>
+            <span class="sig-trace__now"><span>Now</span></span>
+          </div>
+        </div>
+        <figcaption class="sig-trace__caption">
+          <span>Fig. 3</span> Enterprise consulting and R&amp;D, in parallel since 2021.
+        </figcaption>
+      </figure>
+
+      <div class="sig-ledger sig-reveal">
+        <section class="sig-ledger__group" aria-labelledby="ledger-experience">
+          <h3 class="sig-ledger__title" id="ledger-experience">Experience</h3>
+          <ol class="sig-ledger__list" role="list">
+            {experience.map((r) => (
+              <li class:list={['sig-ledger__item', { 'is-current': r.end === null }]}>
+                <span class="sig-ledger__when">{span(r.start, r.end)}</span>
+                <p class="sig-ledger__body">
+                  <span class="sig-ledger__what"><b>{r.org}</b> <span>{r.role}</span></span>
+                  <span class="sig-ledger__detail">{r.detail}</span>
+                </p>
+              </li>
+            ))}
+          </ol>
+        </section>
+        <section class="sig-ledger__group sig-ledger__group--inline" aria-labelledby="ledger-recognition">
+          <h3 class="sig-ledger__title" id="ledger-recognition">Recognition</h3>
+          <ol class="sig-ledger__list" role="list">
+            {profile.recognition.map((r) => (
+              <li class="sig-ledger__item">
+                <span class="sig-ledger__when">{r.year}</span>
+                <p class="sig-ledger__body">
+                  <span class="sig-ledger__what"><b>{r.title}</b></span>
+                  <span class="sig-ledger__detail">{r.detail}</span>
+                </p>
+              </li>
+            ))}
+          </ol>
+        </section>
+        <section class="sig-ledger__group" aria-labelledby="ledger-credentials">
+          <h3 class="sig-ledger__title" id="ledger-credentials">Credentials</h3>
+          <ol class="sig-ledger__list" role="list">
+            {profile.credentials.map((c) => (
+              <li class="sig-ledger__item">
+                <span class="sig-ledger__when">{c.year}</span>
+                <p class="sig-ledger__body">
+                  <span class="sig-ledger__what"><b>{c.title}</b></span>
+                  {c.detail && <span class="sig-ledger__detail">{c.detail}</span>}
+                </p>
+              </li>
+            ))}
+          </ol>
+        </section>
+      </div>
     </section>
 
     <section id="contact" class="sig-section wrap" aria-labelledby="contact-title">
-      <SectionHead index="04" title="Contact" id="contact-title" />
+      <SectionHead title="Contact" id="contact-title" />
       <div class="sig-contact sig-reveal">
-        <p class="sig-contact__lead">{profile.closingNote}</p>
+        <div class="sig-contact__text">
+          <p class="sig-contact__lead">{profile.closingNote}</p>
+          <div class="sig-spec sig-spec--company" data-print="omit">
+            <p class="sig-spec__caption"><span>Table 2</span><span>Company</span></p>
+            <dl>
+              <div>
+                <dt>Legal name</dt>
+                <dd>{profile.company.name}</dd>
+              </div>
+              <div data-print="omit">
+                <dt>Founded</dt>
+                <dd>2026, by {profile.name}</dd>
+              </div>
+              <div>
+                <dt>Based in</dt>
+                <dd>{profile.company.location}</dd>
+              </div>
+            </dl>
+          </div>
+        </div>
         <ul class="sig-io" role="list">
           <li>
             <a href={profile.links.linkedin} target="_blank" rel="noopener noreferrer">

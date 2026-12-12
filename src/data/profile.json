@@ -3,14 +3,22 @@
   "initials": "IEK",
   "title": "Senior ServiceNow Technical Consultant",
   "secondaryTitle": "R&D Engineer",
+  "headline": {
+    "lead": "ServiceNow, Security",
+    "tail": "Enterprise Tools"
+  },
+  "location": "Athens, Greece",
+  "languages": ["Greek (native)", "English (C2)", "French (B2)"],
   "company": {
     "name": "IEK Technology Consulting L.P.",
-    "shortName": "IEK Technology Consulting"
+    "shortName": "IEK Technology Consulting",
+    "location": "Athens, Greece"
   },
   "intro": "I’m Ioannis, a Senior Technical Consultant and ServiceNow Developer specializing in SPM, ITSM, and SecOps. I design and build enterprise solutions that combine ServiceNow’s out-of-the-box capabilities with targeted custom development, focusing on workflow automation, scalability, and long-term maintainability.",
   "research": "Beyond enterprise platforms, my interests include vulnerability management, LLMs, parameter-efficient and task-specialized models, computer vision, and AI-driven decision-support systems. I’m particularly interested in turning research concepts into practical, reliable systems that work beyond controlled environments.",
   "values": "I value straightforward engineering, thoughtful automation, and solutions built to perform under real-world conditions.",
-  "closingNote": "For collaboration or technical discussions, you can reach out to me via LinkedIn or explore a selection of my work and projects on this site.",
+  "servicesIntro": "My company, IEK Technology Consulting L.P., takes on projects in three areas. You work with me directly, from the first call to delivery.",
+  "closingNote": "For a project or a technical discussion, reach out to me on LinkedIn.",
   "role": "Senior Technical Consultant & ServiceNow Developer",
   "platform": {
     "name": "ServiceNow",
@@ -30,15 +38,115 @@
     "linkedin": "https://www.linkedin.com/in/iekosmadakis/",
     "github": "https://github.com/iekosmadakis/"
   },
-  "highlights": [
+  "services": [
     {
-      "year": "2026",
-      "title": "Founded IEK Technology Consulting",
+      "channel": "CH1",
+      "wave": "square",
+      "title": "ServiceNow",
+      "summary": "Implementation, integration and platform care",
+      "detail": "SPM, ITSM and SecOps built configuration-first, with custom development only where it pays off. Integrations over REST and SOAP, upgrades backed by automated regression tests, and technical leadership for delivery teams.",
+      "proofLabel": "Integrated with",
+      "proof": ["Sysdig", "Flashpoint VulnDB", "Jira", "Workday", "Slack", "AWS", "HubSpot"]
+    },
+    {
+      "channel": "CH2",
+      "wave": "pulse",
+      "title": "Security",
+      "summary": "Vulnerability intelligence and response",
+      "detail": "Vulnerability response and security workflows in ServiceNow, and triage that ranks CVEs by evidence of exploitation (KEV listings, public exploits, EPSS) rather than severity alone. The same thinking runs ExploitSignal and its browser extension.",
+      "proofLabel": "Built on",
+      "proof": ["SecOps", "CISA KEV", "EPSS", "22 threat feeds"]
+    },
+    {
+      "channel": "CH3",
+      "wave": "sine",
+      "title": "Enterprise Tools",
+      "summary": "Custom software and AI automation",
+      "detail": "Web apps, browser extensions and AI agents that take repetitive work off a team, built privacy-first and ready for production, as GlideAware Studio, PassShare and the ExploitSignal extension are.",
+      "proofLabel": "Shipped as",
+      "proof": ["Web apps", "Browser extensions", "AI agents", "REST APIs"]
+    }
+  ],
+  "experience": [
+    {
+      "start": "2026-06",
+      "end": null,
+      "org": "IEK Technology Consulting",
+      "short": "IEK",
+      "role": "Founder",
+      "track": "consulting",
       "detail": "Freelance ServiceNow, security & enterprise tools"
     },
     {
+      "start": "2024-01",
+      "end": "2026-05",
+      "org": "Plat4mation",
+      "role": "Senior Technical Consultant & Technical Lead",
+      "short": "Plat4mation",
+      "track": "consulting",
+      "detail": "ITSM, SecOps and SPM delivery, integrations and developer mentoring"
+    },
+    {
+      "start": "2022-03",
+      "end": "2023-12",
+      "org": "Deloitte",
+      "short": "Deloitte",
+      "role": "Technical Consultant & Developer",
+      "track": "consulting",
+      "detail": "ITSM, ITOM, CSM and SPM, custom applications and test automation"
+    },
+    {
+      "start": "2021-12",
+      "end": null,
+      "org": "Pop2See",
+      "short": "Pop2See",
+      "role": "R&D Engineer",
+      "track": "rnd",
+      "detail": "Real-time computer vision and edge AI for assistive wearables"
+    },
+    {
+      "start": "2021-02",
+      "end": "2022-02",
+      "org": "Intelligent Machines",
+      "short": "Intelligent Machines",
+      "role": "R&D Engineer",
+      "track": "rnd",
+      "detail": "Autonomy and sensor fusion for uncrewed marine vehicles"
+    },
+    {
+      "start": "2019-08",
+      "end": "2023-11",
+      "org": "Fisea",
+      "short": "Fisea",
+      "role": "Co-founder",
+      "track": "ventures",
+      "detail": "Product, platform and go-to-market, from MVP to production"
+    }
+  ],
+  "papers": [
+    {
+      "date": "2017-09",
+      "venue": "PCI"
+    },
+    {
+      "date": "2018-05",
+      "venue": "MOCAST"
+    },
+    {
+      "date": "2018-07",
+      "venue": "TSP"
+    }
+  ],
+  "recognition": [
+    {
       "year": "2025",
-      "title": "ServiceNow Rising Star"
+      "title": "Rising Star Award",
+      "detail": "ServiceNow"
+    },
+    {
+      "year": "2025",
+      "title": "AWS Social Entrepreneur Accelerator",
+      "detail": "Selected participant"
     },
     {
       "year": "2023",
@@ -47,20 +155,43 @@
     },
     {
       "year": "2022",
-      "title": "Forbes 30 Under 30"
-    },
-    {
-      "year": "2021",
-      "title": "BSc & MSc",
-      "detail": "Electrical & Computer Engineering"
+      "title": "Forbes 30 Under 30",
+      "detail": "Honoree"
     },
     {
       "year": "2019",
-      "title": "Startup co-founder"
+      "title": "Blue Hackathon",
+      "detail": "1st place"
+    }
+  ],
+  "credentials": [
+    {
+      "year": "2026",
+      "title": "AWS Certified AI Practitioner"
+    },
+    {
+      "year": "2024–26",
+      "title": "ServiceNow micro-certifications",
+      "detail": "Agentic AI, Generative AI, Workflow Automation, UI Builder, Performance Analytics, Test Automation"
+    },
+    {
+      "year": "2023",
+      "title": "ServiceNow Certified System Administrator"
+    },
+    {
+      "year": "2023",
+      "title": "Certified Digital Technology Professional",
+      "detail": "Cybersecurity, Aristotle University of Thessaloniki"
+    },
+    {
+      "year": "2021",
+      "title": "BSc & MSc, Electrical & Computer Engineering",
+      "detail": "University of Patras"
     },
     {
       "year": "2017–18",
-      "title": "3 academic papers"
+      "title": "3 peer-reviewed papers",
+      "detail": "Low-cost eHealth monitoring (PCI, MOCAST, TSP)"
     }
   ]
 }

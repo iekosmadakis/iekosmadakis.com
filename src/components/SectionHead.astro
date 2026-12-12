@@ -1,15 +1,15 @@
 ---
 interface Props {
-  index: string;
   title: string;
   id: string;
 }
 
-const { index, title, id } = Astro.props;
+const { title, id } = Astro.props;
 ---
 
+{/* The index ("01") is a CSS counter, so the numbers stay in sequence where a section is hidden (print). */}
 <div class="sig-head">
-  <span class="sig-head__index" aria-hidden="true">{index}</span>
+  <span class="sig-head__index" aria-hidden="true"></span>
   <h2 class="sig-head__title" id={id}>{title}</h2>
   <span class="sig-head__rule" aria-hidden="true"></span>
   <slot />

@@ -1,18 +1,20 @@
 # iekosmadakis.com
 
-Personal website of Ioannis E. Kosmadakis, built with Astro. The design, "Signal", reads like an
-engineering datasheet crossed with an oscilloscope: a light "paper" theme and a dark "scope" theme, a
-specifications table, a time axis of milestones, and figures generated at build time.
+Personal website of Ioannis E. Kosmadakis and website of IEK Technology Consulting L.P., built with Astro.
+The design, "Signal", reads like an engineering datasheet crossed with an oscilloscope: a light "paper"
+theme and a dark "scope" theme, a specifications table, a logic-analyser trace of the record, and figures
+generated at build time.
 
 ## Features
 
 - 🚀 Static Astro build: every page ships its CSS inline, and the only JavaScript is two small inline scripts for the theme and printing
 - 🌗 Light and dark themes that follow the system, with a manual toggle and a circular reveal
-- 📈 Generative SVG drawn at build time: the hero waveform, a Lissajous signature per project, the 404 flatline
+- 📈 Generative SVG drawn at build time: the hero waveform, a channel glyph per service, a Lissajous signature per project, the 404 flatline
+- 📊 The record as a logic-analyser trace: consulting, R&D, ventures and research run as parallel channels, laid out from the data at build time
 - 🗂️ Projects page with category filters that work without JavaScript (radio inputs and `:has()`)
 - 🖨️ Print stylesheet: the home page prints as a one-page A4 profile (the "PDF" button in the header)
 - ↔️ Cross-document view transitions and scroll-driven reveals, only when reduced motion is not requested
-- 🎯 SEO: canonical URLs, Open Graph and Twitter cards, JSON-LD `Person`, sitemap
+- 🎯 SEO: canonical URLs, Open Graph and Twitter cards, JSON-LD `Person` and `Organization`, sitemap
 - ♿ Accessibility: skip link, landmarks, visible focus styles, AA contrast in both themes
 
 ## Installation
@@ -102,16 +104,18 @@ iekosmadakis.com/
 
 ## Pages
 
-- **Home (/)** - Hero, profile with a specifications table, featured projects, the record time axis and
-  contact links
+- **Home (/)** - Hero, profile with a specifications table, services, featured projects, the record (trace
+  plus experience, recognition and credentials) and contact with the company details
 - **Projects (/projects/)** - All projects on one page with category filters; the old paginated
   `/projects/2/` redirects here
 - **404** - "Signal lost." page, excluded from search indexing
 
 ## Customization
 
-1. **Profile, milestones and links**: Edit `src/data/profile.json`. `highlights` are listed newest first;
-   the time axis shows them oldest first and marks the newest one
+1. **Profile, services, record and links**: Edit `src/data/profile.json`. `services` fill the Services
+   cards. `experience` roles (`start` and `end` as `YYYY-MM`, `end: null` while current) draw the trace's
+   channels by `track`, and `papers` its research pulses. `recognition` and `credentials` are listed newest
+   first. `company` holds the legal name shown in Contact, in the footer and in the JSON-LD
 2. **Projects**: Update `src/data/projects.json`. `featured: true` puts a project on the home page, and each
    project's generative signature is seeded from its `slug`
 3. **Profile Image**: Replace `src/assets/profile.webp` (square, at least 640px); the responsive sizes and
