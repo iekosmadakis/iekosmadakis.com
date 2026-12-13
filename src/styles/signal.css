@@ -439,8 +439,9 @@ body {
   stroke-width: 3.25;
 }
 
-/* The home trace fades from grey noise into the teal signal. On the dark screen
-   an SVG filter makes it glow in its own colours instead of one flat teal. */
+/* The home trace fades from grey noise into the teal signal. On the dark screen it
+   glows in its own colours: fainter, wider copies underneath (glowStrokes() in
+   signal.ts), not an SVG filter, which some GPU renderers garble. */
 .sig-scope__stop-in {
   stop-color: var(--ink-3);
 }
@@ -453,13 +454,21 @@ body {
   filter: none;
 }
 
-:root[data-theme='dark'] .sig-scope__svg--grad .sig-scope__trace {
-  filter: var(--trace-glow);
+.sig-scope__glow {
+  display: none;
+}
+
+.sig-scope__glow .sig-scope__trace {
+  stroke: var(--trace-glow);
+}
+
+:root[data-theme='dark'] .sig-scope__glow {
+  display: inline;
 }
 
 @media (prefers-color-scheme: dark) {
-  :root:not([data-theme='light']) .sig-scope__svg--grad .sig-scope__trace {
-    filter: var(--trace-glow);
+  :root:not([data-theme='light']) .sig-scope__glow {
+    display: inline;
   }
 }
 

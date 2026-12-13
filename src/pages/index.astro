@@ -23,10 +23,16 @@ import {
   span,
   tracks,
 } from '../lib/site';
-import { glyph, signatures, waveform } from '../lib/signal';
+import { glowStrokes, glyph, signatures, waveform } from '../lib/signal';
 
 const wideWave = waveform({ width: 1200, height: 200, samples: 320, cycles: 7 });
 const narrowWave = waveform({ width: 600, height: 240, samples: 200, cycles: 4 });
+// The glow under the hero trace (line widths match .sig-scope__trace in signal.css). A blur would
+// also add up where the noisy spikes crowd together, so the glow starts 1.5× stronger on the
+// grey side and its gradient eases that back to 1× by the time the trace turns teal.
+const glowGain = 1.5;
+const wideGlow = glowStrokes({ lineWidth: 2.25, sigma: 5, gain: glowGain });
+const narrowGlow = glowStrokes({ lineWidth: 3.25, sigma: 6, gain: glowGain });
 const sigs = signatures(projects.map((p) => p.slug));
 const order = (slug: string) => String(projects.findIndex((p) => p.slug === slug) + 1).padStart(2, '0');
 
@@ -87,7 +93,7 @@ const lastPulse = pulses[pulses.length - 1];
         </figure>
       </div>
 
-      {/* The trace runs from grey noise into a teal signal; on the dark screen it glows in its own colours. */}
+      {/* The trace runs from grey noise into a teal signal; on the dark screen fainter, wider copies make it glow in its own colours. */}
       <figure class="sig-scope">
         <div class="sig-scope__screen">
           <svg class="sig-scope__svg sig-scope__svg--wide sig-scope__svg--grad" viewBox="0 0 1200 200" aria-hidden="true" style="--trace: url(#sig-grad-wide); --trace-glow: url(#sig-glow-wide)">
@@ -96,11 +102,16 @@ const lastPulse = pulses[pulses.length - 1];
                 <stop offset="0.26" class="sig-scope__stop-in" />
                 <stop offset="0.7" class="sig-scope__stop-out" />
               </linearGradient>
-              <filter id="sig-glow-wide" x="-5%" y="-40%" width="110%" height="180%" color-interpolation-filters="sRGB">
-                <feGaussianBlur stdDeviation="5" />
-                <feMerge><feMergeNode /><feMergeNode in="SourceGraphic" /></feMerge>
-              </filter>
+              <linearGradient id="sig-glow-wide" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="1200" y2="0">
+                <stop offset="0.26" class="sig-scope__stop-in" />
+                <stop offset="0.7" class="sig-scope__stop-out" stop-opacity={(1 / glowGain).toFixed(3)} />
+              </linearGradient>
             </defs>
+            <g class="sig-scope__glow">
+              {wideGlow.map((g) => (
+                <path class="sig-scope__trace" d={wideWave} pathLength="1" style={`stroke-width:${g.width};stroke-opacity:${g.opacity}`} />
+              ))}
+            </g>
             <path id="wave-wide" class="sig-scope__trace" d={wideWave} pathLength="1" />
             <g class="sig-scope__probe">
               <circle r="11" class="sig-scope__halo" />
@@ -116,11 +127,16 @@ const lastPulse = pulses[pulses.length - 1];
                 <stop offset="0.26" class="sig-scope__stop-in" />
                 <stop offset="0.7" class="sig-scope__stop-out" />
               </linearGradient>
-              <filter id="sig-glow-narrow" x="-5%" y="-40%" width="110%" height="180%" color-interpolation-filters="sRGB">
-                <feGaussianBlur stdDeviation="6" />
-                <feMerge><feMergeNode /><feMergeNode in="SourceGraphic" /></feMerge>
-              </filter>
+              <linearGradient id="sig-glow-narrow" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="600" y2="0">
+                <stop offset="0.26" class="sig-scope__stop-in" />
+                <stop offset="0.7" class="sig-scope__stop-out" stop-opacity={(1 / glowGain).toFixed(3)} />
+              </linearGradient>
             </defs>
+            <g class="sig-scope__glow">
+              {narrowGlow.map((g) => (
+                <path class="sig-scope__trace" d={narrowWave} pathLength="1" style={`stroke-width:${g.width};stroke-opacity:${g.opacity}`} />
+              ))}
+            </g>
             <path id="wave-narrow" class="sig-scope__trace" d={narrowWave} pathLength="1" />
             <g class="sig-scope__probe">
               <circle r="16" class="sig-scope__halo" />

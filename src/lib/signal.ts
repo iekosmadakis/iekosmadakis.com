@@ -80,6 +80,65 @@ export function waveform({
   return `M${points.join(' ')}`;
 }
 
+/** Standard normal CDF, via the Abramowitz–Stegun approximation of erf (error below 2e-7). */
+const normalCdf = (x: number) => {
+  const z = Math.abs(x) / Math.SQRT2;
+  const t = 1 / (1 + 0.3275911 * z);
+  const erf =
+    1 - ((((1.061405429 * t - 1.453152027) * t + 1.421413741) * t - 0.284496736) * t + 0.254829592) * t * Math.exp(-z * z);
+  return x >= 0 ? (1 + erf) / 2 : (1 - erf) / 2;
+};
+
+export interface GlowStroke {
+  width: number;
+  opacity: number;
+}
+
+export interface GlowOptions {
+  /** Width of the line that glows, in viewBox units. */
+  lineWidth: number;
+  /** Spread of the glow: the standard deviation of the Gaussian blur it imitates. */
+  sigma: number;
+  steps?: number;
+  /** Multiplies every opacity, for a glow brighter than one blurred line. */
+  gain?: number;
+}
+
+/**
+ * A glow without an SVG filter: wider, fainter copies of a line, drawn under it, that step
+ * down the way a Gaussian blur of the line fades. Filters render off screen, and some GPU
+ * renderers leave garbage there (Firefox on Android did, under the hero trace); plain strokes
+ * draw the same everywhere. Returns the copies widest first.
+ */
+export function glowStrokes({ lineWidth, sigma, steps = 6, gain = 1 }: GlowOptions): GlowStroke[] {
+  const half = lineWidth / 2;
+  // Opacity of the blurred line at distance d from its centre.
+  const alpha = (d: number) => normalCdf((d + half) / sigma) - normalCdf((d - half) / sigma);
+  const edge = alpha(half);
+  // How far out the blur stays above an opacity (it only falls beyond the line's edge).
+  const reach = (target: number) => {
+    let lo = half;
+    let hi = half + 8 * sigma;
+    for (let i = 0; i < 40; i++) {
+      const mid = (lo + hi) / 2;
+      if (alpha(mid) > target) lo = mid;
+      else hi = mid;
+    }
+    return lo;
+  };
+  // Equal steps of opacity; the outermost band ends where the blur is down to a quarter step.
+  const level = (band: number) => (edge * (steps - band + 0.5)) / steps;
+  const strokes: GlowStroke[] = [];
+  for (let band = steps; band >= 1; band--) {
+    const radius = reach((edge * Math.max(steps - band, 0.25)) / steps);
+    // Copies stack, so each adds just enough over the ones wider than it to reach its band's level.
+    const below = band === steps ? 0 : level(band + 1);
+    const opacity = (1 - (1 - level(band)) / (1 - below)) * gain;
+    strokes.push({ width: Math.round(radius * 20) / 10, opacity: Math.round(opacity * 1e4) / 1e4 });
+  }
+  return strokes;
+}
+
 /**
  * A service's channel glyph in a `0 0 120 24` viewBox: a square wave (workflows that switch
  * cleanly), a pulse train (events worth an alert) or a sine (a steady build).
